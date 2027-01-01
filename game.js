@@ -2197,7 +2197,7 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
     const e = R.deal(d, source()); if (e.error) { $('q').textContent = e.error; return; }
     exercise = e; $('topic').textContent = e.topic; $('solve').classList.toggle('words', !!e.why); $('own').hidden = !!e.why; $('byhand').hidden = !e.why; $('q').replaceChildren();
     if (e.why) $('q').append(...e.question.split('\n').map(t => { const l = el('span'); Tex.fill(l, t); return l; })); else Tex.fill($('q'), e.question, {block: true});
-     Tex.fill($('tip'), e.hint); $('rules').replaceChildren(...e.formulas.map(t => { const d = el('div'); Tex.fill(d, t); return d; })); $('hintb').textContent = e.formulas.length ? 'Hint and formulas' : 'Show a hint'; $('defs').replaceChildren(...e.definitions.map(t => { const li = el('li'); Tex.fill(li, t); return li; }));
+     Tex.fill($('tip'), e.hint); $('rules').replaceChildren(...e.formulas.map(t => { const d = el('div'), name = e.why && /^[^:;.=≅≤({[⟦]{2,70}[^\s:]:(?= )/.exec(t)?.[0] || '', s = el('span'); Tex.fill(s, t.slice(name.length)); d.append(...(name ? [el('b', {textContent: name})] : []), s); return d; })); $('hintb').textContent = e.why ? 'Hint and theorems' : e.formulas.length ? 'Hint and formulas' : 'Show a hint'; $('defs').replaceChildren(...e.definitions.map(t => { const li = el('li'); Tex.fill(li, t); return li; }));
     $('opts').replaceChildren(...e.options.map((o, i) => { const b = el('button'); if (e.why) Tex.fill(b, o); else Tex.fill(b, o, {answer: true, plain: e.pretty[i]}); b.onclick = () => answer(o, b); return b; })); $('solve').scrollTop = 0; fitBook(); if (!$('calc').hidden) showCalc();
   }
   function answer(text, button) {

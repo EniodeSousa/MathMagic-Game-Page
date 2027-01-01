@@ -72,7 +72,7 @@ const Tex = (() => {
           else if (is(i + 1, '(') || is(i + 1, '{')) { const g = group(i + 1, true); if (!g) break; s = g.in; i = g.i; }
           else if (is(i + 1, '-') || is(i + 1, '−')) { if (T[i + 2]?.k !== 'num') break; s = '-' + T[i + 2].v; i += 3; }
           else if (y.k === 'num') { s = y.v; i += 2; }
-          else if (y.k === 'id' || y.k === 'w') { const c = y.k === 'w' ? inner(y.v) : letter(y.v); if (!c) break; s = c; i += 2; if (!down && /^[φfg]$/.test(y.v) && is(i, '(') && near(i)) { const g = group(i, true); if (g) { s += g.t; i = g.i; } } while (y.k === 'id' && near(i) && T[i].k === 'id' && /^[a-z]$/.test(T[i].v) && /^[a-z]$/.test(y.v) && T[i].a === T[i - 1].b && down) s += T[i++].v; if (near(i) && T[i].k === 'sub' && !down) { s += `_{${inner([...T[i].v].map(c => SUB[c]).join(''))}}`; i++; } }
+          else if (y.k === 'id' || y.k === 'w') { const c = y.k === 'w' ? inner(y.v) : letter(y.v); if (!c) break; s = c; i += 2; if (!down && /^[φfg]$/.test(y.v) && is(i, '(') && near(i)) { const g = group(i, true); if (g) { s += g.t; i = g.i; } } while (y.k === 'id' && near(i) && T[i].k === 'id' && /^[a-z]$/.test(T[i].v) && /^[a-z]$/.test(y.v) && T[i].a === T[i - 1].b && down) s += T[i++].v; if (down && /^[XYZ]$/.test(y.v) && near(i) && /^[XYZ]$/.test(T[i].v)) s += T[i++].v; if (near(i) && T[i].k === 'sub' && !down) { s += `_{${inner([...T[i].v].map(c => SUB[c]).join(''))}}`; i++; } }
           else break;
         } else break;
         if (s === null) return null;
@@ -174,7 +174,7 @@ const Tex = (() => {
           let k = parts.length - 1; while (k > 0 && !parts[k].gap && !parts[k].bar && !parts[k].op && !parts[k].big) k--;
           if (parts[k].bar || parts[k].op) k = Math.min(k + 1, parts.length - 1);
           const up = parts.splice(k), one = up.length === 1 && up[0], top = up.map(u => u.t).join(''), strip = u => u && u.group && u.round && !u.any && !u.list && u.in ? u.in : null;
-          const over = strip(one) ?? top, under = strip(q.one) ?? q.t, plain = up.every(u => u.num || u.id && !u.set) && up.length < 3 && q.plain, quotient = up.some(u => u.set) || q.set || /^(?:[kF]\[.*\]|G)$/.test(top) || top === '\\lambda ' && q.t === '\\mu ';
+          const over = strip(one) ?? top, under = strip(q.one) ?? q.t, plain = up.every(u => u.num || u.id && !u.set) && up.length < 3 && q.plain, quotient = up.some(u => u.set) || q.set || /^(?:[kF]\[.*\]|G)$/.test(top) || top === '\\lambda ' && q.t === '\\mu ' || /^[RSLKM]$/.test(top) && /^(?:[A-Z]|\([a-zA-Z](?:\\cdot [A-Z])?\)|f\^\{-1\}\([A-Z]\))$/.test(q.t) || /^\\text\{SU\}\(\d\)$/.test(top);
           if (one && one.big) return null;
           const flat = exponent || quotient, t = flat ? `${top}/${q.t}` : plain ? `\\frac{${over}}{${under}}` : `\\dfrac{${over}}{${under.replace(/\\dfrac/g, '\\frac')}}`;
           i = q.i; put({t, bar: true, gap: up[0].gap, tall: !flat, wide: !flat && !plain, set: quotient, num: !flat && plain && up.every(u => u.num)}); continue;
