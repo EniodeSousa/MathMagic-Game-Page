@@ -2181,8 +2181,11 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
   function closeBook() { if ($('book').hidden) return; $('book').hidden = true; $('mine').blur(); if (state === 'book') state = 'play'; const p = asking; asking = facing = null; if (p?.earned) { p.earned = 0; gather(); refresh(); } hear(); }
   $('toclass').onclick = () => { const p = asking; closeBook(); if (p && !lesson) startClass(p); };
   $('shut').onclick = () => { if (!contest) return closeBook(); if ($('shut').dataset.sure) return handIn(); $('shut').dataset.sure = 1; $('shut').textContent = 'Really? Tap again'; setTimeout(() => { delete $('shut').dataset.sure; $('shut').textContent = contest ? 'Hand in' : 'Close'; }, 3000); };
-  function tab(t) { for (const n of ['solve', 'spells', 'quests', 'dust', 'result']) { $(n).hidden = t !== n; $('t' + n)?.classList.toggle('on', t === n); } if (t === 'dust') { $('tspells').classList.add('on'); listDust(); } if (t === 'spells') listSpells(); if (t === 'quests') listQuests(); }
-  $('tsolve').onclick = () => tab('solve'); $('tspells').onclick = () => tab('spells'); $('tquests').onclick = () => tab('quests');
+  function tab(t) { for (const n of ['solve', 'spells', 'quests', 'calc', 'dust', 'result']) { $(n).hidden = t !== n; $('t' + n)?.classList.toggle('on', t === n); } if (t === 'dust') { $('tspells').classList.add('on'); listDust(); } if (t === 'spells') listSpells(); if (t === 'quests') listQuests(); if (t === 'calc') reckon(); if (t === 'solve') fitBook(); }
+  $('tsolve').onclick = () => tab('solve'); $('tspells').onclick = () => tab('spells'); $('tquests').onclick = () => tab('quests'); $('tcalc').onclick = () => tab('calc');
+  /** The calculator knows the exercise, and hands its result over to the answer. */
+  const abacus = Calc.page($('calc'), {open: () => !!exercise && !exercise.why && !judged && !contest, use: s => { const m = $('mine'); m.value = /[(,]\s*$/.test(m.value) ? m.value + s : s; tab('solve'); $('own').scrollIntoView({block: 'nearest'}); }});
+  function reckon() { abacus.question.replaceChildren(); if (exercise && !exercise.why && !judged) Tex.fill(abacus.question, exercise.question, {block: true}); abacus.refresh(); Tex.fit(abacus.question); }
   function tabs() {
     $('diff').replaceChildren(...['Easy', 'Moderate', 'Hard'].map((n, i) => { const other = asking && !asking.ask.own, s = other ? null : hero.next[i], b = el('button', {className: i === level ? 'on' : ''}, el('b', {textContent: n}), s ? `teaches ${s.name} (${s.effect || s.element})` : !hero.known.some(k => k.weapon) ? `${[2, 3, 6][i]} experience` : `+${i + 1} damage to a spell`); b.onclick = () => deal(i); return b; })); askedBy();
     const w = stable.find(m => m.id === hero.binding); $('bond').hidden = !w; if (w) $('bond').textContent = `${w.spell}: ${w.done} of ${w.proofs} hard exercises solved before the ${w.name}.${level < 2 ? ' Only hard ones count.' : ''}`;
@@ -2195,7 +2198,7 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
     exercise = e; $('topic').textContent = e.topic; $('solve').classList.toggle('words', !!e.why); $('own').hidden = !!e.why; $('byhand').hidden = !e.why; $('q').replaceChildren();
     if (e.why) $('q').append(...e.question.split('\n').map(t => { const l = el('span'); Tex.fill(l, t); return l; })); else Tex.fill($('q'), e.question, {block: true});
      Tex.fill($('tip'), e.hint); $('rules').replaceChildren(...e.formulas.map(t => { const d = el('div'); Tex.fill(d, t); return d; })); $('hintb').textContent = e.formulas.length ? 'Hint and formulas' : 'Show a hint'; $('defs').replaceChildren(...e.definitions.map(t => { const li = el('li'); Tex.fill(li, t); return li; }));
-    $('opts').replaceChildren(...e.options.map((o, i) => { const b = el('button'); if (e.why) Tex.fill(b, o); else Tex.fill(b, o, {answer: true, plain: e.pretty[i]}); b.onclick = () => answer(o, b); return b; })); $('solve').scrollTop = 0; fitBook();
+    $('opts').replaceChildren(...e.options.map((o, i) => { const b = el('button'); if (e.why) Tex.fill(b, o); else Tex.fill(b, o, {answer: true, plain: e.pretty[i]}); b.onclick = () => answer(o, b); return b; })); $('solve').scrollTop = 0; fitBook(); if (!$('calc').hidden) reckon();
   }
   function answer(text, button) {
     if (!exercise || judged) return; if (contest) return sheetAnswer(text, button);
@@ -2270,7 +2273,7 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
       el('button', {className: 'do red', textContent: O ? 'Get up' : 'Back to the courtyard', onclick: closeBook})); $('book').classList.remove('exam'); tab('result'); $('result').scrollTop = 0; play(r.medal ? 'levelup' : 'page', .5);
   }
   /** The formulas have room, and the answers columns wide enough for the longest one. */
-  function fitBook() { if ($('book').hidden || !exercise) return; Tex.fit($('q')); for (const d of $('rules').children) { d.style.fontSize = ''; if (d.scrollWidth > d.clientWidth + 1) d.style.fontSize = `${Math.max(.75, d.clientWidth / d.scrollWidth * .98)}em`; } if (exercise.why) return; const o = $('opts'); o.style.gridTemplateColumns = 'max-content'; const w = Math.max(118, ...[...o.children].map(b => b.offsetWidth)), all = o.clientWidth; o.style.gridTemplateColumns = ''; o.style.setProperty('--wide', `${Math.min(w, all)}px`); }
+  function fitBook() { if ($('book').hidden || $('solve').hidden || !exercise) return; Tex.fit($('q')); for (const d of $('rules').children) { d.style.fontSize = ''; if (d.scrollWidth > d.clientWidth + 1) d.style.fontSize = `${Math.max(.75, d.clientWidth / d.scrollWidth * .98)}em`; } if (exercise.why) return; const o = $('opts'); o.style.gridTemplateColumns = 'max-content'; const w = Math.max(118, ...[...o.children].map(b => b.offsetWidth)), all = o.clientWidth; o.style.gridTemplateColumns = ''; o.style.setProperty('--wide', `${Math.min(w, all)}px`); }
   document.fonts?.addEventListener?.('loadingdone', fitBook); addEventListener('resize', fitBook);
   const setting = () => `⟦${exercise.key}⟧`; // the right answer inside a sentence, set as a formula
   /** Exercises in words say why; ⟦w3⟧ stands for the reason that goes with the fourth answer. */
