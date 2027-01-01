@@ -2280,7 +2280,7 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
   const because = i => exercise.why?.[i] ? ` ⟦w${i}⟧` : '';
   const verdict = i => exercise.why ? `${i === exercise.key ? '' : because(i)} The right answer is the green one.${because(exercise.key)}` : ` The answer was ${setting()}.`;
   const bare = s => s.replace(/ ⟦w\d+⟧/g, ''); // for the notes outside the book
-  const itWas = () => exercise.why ? `The right answer was: ${exercise.pretty[exercise.key]}` : `The answer was ${exercise.pretty[exercise.key]}.`;
+  const itWas = () => (exercise.why ? `The right answer was: ${exercise.pretty[exercise.key]}` : `The answer was ${exercise.pretty[exercise.key]}.`).replace(/[⟦⟧]/g, '');
   function said(s, good) { $('said').hidden = false; $('said').replaceChildren(...s.split(/⟦(w?\d+)⟧/).map((t, i) => { if (i % 2 === 0) return t; const x = el('span'); if (t[0] === 'w') { x.className = 'why'; Tex.fill(x, exercise.why[t.slice(1)]); } else Tex.fill(x, exercise.options[t], {answer: true, plain: exercise.pretty[t]}); return x; })); $('said').className = good ? 'good' : 'bad'; }
   $('next').onclick = () => { play('page', .4); if (contest) return turnSheet(); if (then) closeBook(); else deal(level); };
   $('hintb').onclick = () => { $('hint').hidden = false; $('hintb').hidden = true; fitBook(); $('hint').scrollIntoView({block: 'nearest'}); };

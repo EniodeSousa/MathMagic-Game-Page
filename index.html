@@ -24,6 +24,7 @@ p{margin:0}
 
 /* title */
 #title{display:flex;flex-direction:column;justify-content:space-between;padding:max(24px,env(safe-area-inset-top)) max(4vw,18px) max(18px,env(safe-area-inset-bottom));overflow-y:auto;color:#fff;gap:20px}
+#tongue{display:flex;gap:8px;align-self:flex-end;flex:none;margin-bottom:-14px}#tongue button{min-height:44px;padding:0 18px;border-radius:4px;border:2px solid #fff;background:#0f1c56b8;color:#fff;font-weight:700;font-size:17px}#tongue .on{background:#fff;color:var(--ink)}
 #title h1{font-size:clamp(46px,9vw,104px);text-shadow:0 2px 24px #241d4d99}
 #title header p{font-size:clamp(17px,2.1vw,22px);max-width:32em;margin-top:8px;text-shadow:0 1px 12px #241d4d}
 #start{display:grid;gap:12px}
@@ -160,6 +161,7 @@ body[data-state=book] :is(#pad,#stick,#note,#foe,#prompt,#top,#goal,#guide),body
 @media(max-height:560px) and (orientation:landscape){#chart{padding:6px}#chart>div{width:100%;border-width:14px;padding:6px 10px;gap:6px 14px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr}#map{grid-column:1;grid-row:1/-1;align-self:center}#chart>:not(#map){grid-column:2}#chart h2{font-size:26px}#chartsay{font-size:16px;min-height:0}#chartlater{font-size:14px}}
 @media(max-height:480px){#draw>div{width:min(740px,100%);grid-template-columns:1fr auto;gap:5px 14px;padding:2px 12px 6px;border-width:16px}#draw>div>*{grid-column:1}#draw h2{font-size:24px}#draw p{font-size:15px}#drawsay{min-height:3.9em}#chalk{grid-area:1/2/span 5/3!important;width:calc(100vh - 66px);align-self:center}#figures svg{width:26px;height:26px}#lockopts{grid-template-columns:repeat(6,1fr)}#lockopts.words{grid-template-columns:repeat(4,1fr)}#lockopts.words .do{font-size:15px;padding:4px}#lockfigure .said{font-size:14px;gap:4px;max-width:46vw}#gatelock>div:has(#lockfigure:not([hidden])){grid-template-columns:1fr auto}#gatelock>div>*{grid-column:1/-1}#gatelock>div:has(#lockfigure:not([hidden]))>:is(h2,#locksay){grid-column:1}#lockfigure{grid-area:1/2/3/3!important}#lockfigure svg{height:112px}#gatelock>div{width:min(700px,100%);gap:8px;padding:4px 14px 8px}#gatelock h2{font-size:22px}#gatelock p{font-size:16px;line-height:1.3}#lockhint{min-height:2.6em}#note{top:34%;max-width:40vw;font-size:16px}#prompt{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 52px)}#goal:not(.class,.ask){display:none}#goal.ask{top:auto;bottom:max(12px,env(safe-area-inset-bottom));left:calc(max(14px,env(safe-area-inset-left)) + 116px);width:max-content;max-width:calc(100vw - 490px);font-size:14px;padding:5px 9px}body:has(#foe:not([hidden]),#goal.ask) #note{top:39%}#goal.class{font-size:14px;padding:5px 9px}#goal.class b{font-size:15px}#slots button{height:62px;font-size:13px;line-height:1;border-width:2px;padding:12px 1px 1px}#slots .art{padding:0}#bag>div{width:min(760px,100%);gap:6px 14px;padding:2px 14px 8px;grid-template-columns:auto 1fr auto;align-items:center}#bag h2{font-size:24px}#places,#thing{grid-column:1/-1}#bagshut{grid-area:1/3;min-height:44px;padding:4px 14px}#places{grid-template-columns:repeat(10,minmax(0,1fr))}#places>*{aspect-ratio:auto}#thing{min-height:104px;gap:4px}#act .pict{padding-top:22px;font-size:13px;background-size:22px,auto;background-position:50% 3px,0 0}#slots button::before{height:9px}#act button{width:52px;height:52px}#act #atk{width:68px;height:68px}#pad{gap:6px}#stick{width:104px;height:104px}#title{gap:10px}#title h1{font-size:44px}#fields button{padding:7px}#start{gap:8px}#goal:has(.said){z-index:2;background:#0f1c56eb;width:min(390px,calc(100vw - 470px));font-size:14px;line-height:1.15;padding:5px 9px}#goal .said{grid-template-columns:1fr 1fr;font-size:14px;line-height:1.1;gap:3px 8px;margin-top:4px}#goal .said li{gap:5px}#goal .said b{font-size:13px;min-width:0;padding:1px 5px}#goal:has(.said) .gauge{margin-top:3px;font-size:13px}body:has(#goal .said) #foe .els{display:none}}
 #sheet{container-type:inline-size}#tcalc svg{display:none;width:26px;height:26px}@container(max-width:600px){#sheet header{gap:3px;padding-inline:10px}#sheet header button{padding:0 11px;font-size:17px}#tcalc span{display:none}#tcalc svg{display:block}}
+@media(max-width:400px){:lang(pt) #sheet header{gap:0;padding-inline:8px}:lang(pt) #sheet header button{padding:0 9px;font-size:16px}:lang(pt) #sheet header #shut{padding:0 8px}:lang(pt) #fields button{grid-template-columns:24px minmax(0,1fr);gap:4px 6px;padding-inline:7px}:lang(pt) #fields svg{width:24px;height:24px}:lang(pt) #fields b{font-size:14px!important}:lang(pt) #diff b{font-size:16px}:lang(pt) #diff button{padding-inline:8px}}:lang(pt) #sumkeys .act{font-size:14px}:lang(pt) #ward{font-size:13px}@media(max-width:900px){:lang(pt) #ward.pict{padding-top:19px;background-size:19px,auto}}
 #sumq{margin:0;font-size:18px;line-height:1.35}#sumq:empty{display:none}#sumpad{display:grid;gap:10px}#sumscreen{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-content:start;min-width:0;position:sticky;top:-14px;padding-block:4px;background:var(--tile);z-index:1}#sumscreen .do{padding:0 14px;line-height:1.15}#sumin:last-child,#sumin:has(+[hidden]),#sumout{grid-column:1/-1}#sumin{font:inherit;font-size:22px;min-height:50px;width:100%;border:2px solid var(--cobalt);border-radius:4px;padding:0 12px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
 #sumout{display:flex;flex-wrap:wrap;gap:4px 14px;align-content:center;align-items:center;min-height:86px;padding:6px 12px;background:#fffaf0;border:1px solid #c9930a;border-radius:4px;font-size:20px;overflow:hidden;overflow-wrap:anywhere}#sumout .sum,#sumout>*{max-width:100%}#sumout p{margin:0;font-size:18px}#sumout.bad p{color:var(--red);font-weight:700}#sumout .small{font-size:17px}
 #sumkeys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;touch-action:manipulation}#sumkeys button{min-height:46px;padding:0;border-radius:4px;background:#dfe6fa;color:var(--ink);font-size:18px;font-weight:600;white-space:nowrap}#sumkeys .num{background:#fff;border:1px solid #b9c7ec;font-size:21px}#sumkeys .go{background:var(--red);color:#fff;grid-column:span 2;font-size:24px}#sumkeys .act{background:#c6d2f3}#sumkeys .on{background:var(--cobalt);color:#fff}#sumkeys button:active{filter:brightness(.88)}
@@ -246,6 +248,7 @@ body[data-state=book] :is(#pad,#stick,#note,#foe,#prompt,#top,#goal,#guide),body
 </div></section>
 
 <section id="title" class="over" hidden>
+  <nav id="tongue" aria-label="Language / Idioma"><button lang="en">English</button><button lang="pt-BR">Português</button></nav>
   <header><h1>MathMagic</h1><p>Rio de Janeiro, eighteen hundred and something. The school of mathematics and magic is at the other end of the jungle, and every spell is a problem you have solved.</p></header>
   <div id="start">
     <div id="band" hidden><p id="bandsay"></p><div id="heroes"></div></div>
@@ -263,41 +266,20 @@ body[data-state=book] :is(#pad,#stick,#note,#foe,#prompt,#top,#goal,#guide),body
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 <script src="core.js"></script>
-<script src="tex.js"></script>
-<script src="art.js"></script>
-<script src="school.js"></script>
-<script src="town.js"></script>
-<script src="castle.js"></script>
-<script src="icons.js"></script>
-<script src="logic.js"></script>
-<script src="cavern.js"></script>
-<script src="river.js"></script>
-<script src="india.js"></script>
-<script src="china.js"></script>
-<script src="japan.js"></script>
-<script src="egypt.js"></script>
-<script src="goettingen.js"></script>
-<script src="newengland.js"></script>
-<script src="kit.js"></script>
-<script src="village.js"></script>
-<script src="port.js"></script>
-<script src="africa.js"></script>
-<script src="greece.js"></script>
-<script src="altai.js"></script>
-<script src="babylon.js"></script>
-<script src="sea.js"></script>
-<script src="puzzles.js"></script>
-<script src="spirits.js"></script>
-<script src="contest.js"></script>
-<script src="realms.js"></script>
-<script src="valley.js"></script>
-<script src="cave.js"></script>
-<script src="chart.js"></script>
-<script src="abroad.js"></script>
-<script src="home.js"></script>
-<script src="beasts.js"></script>
-<script src="powers.js"></script>
-<script src="calc.js"></script>
-<script src="game.js"></script>
+<script>
+// The game in two languages: the Portuguese scripts are copies made by Tools/translate, in the folder pt. What was chosen counts, then what the browser speaks; whoever already has heroes here keeps English.
+(() => {
+  const KEY = 'mathmagic.language', known = () => { try { return Object.keys(localStorage).some(k => k.startsWith('mathmagic.hero.') || k === 'mathmagic.save'); } catch { return false; } };
+  let chosen = ''; try { chosen = localStorage.getItem(KEY) || ''; } catch { /* private window */ } if (/^#(en|pt)$/.test(location.hash)) chosen = location.hash.slice(1);
+  const now = chosen === 'pt' || chosen === 'en' ? chosen : /^pt\b/i.test(navigator.language || '') && !known() ? 'pt' : 'en', pt = now === 'pt';
+  if (pt) { document.documentElement.lang = 'pt-BR'; document.getElementById('waitsay').textContent = 'Acendendo as lâmpadas ao longo da trilha'; }
+  for (const b of document.querySelectorAll('#tongue button')) {
+    const own = b.lang.slice(0, 2); b.setAttribute('aria-pressed', own === now); b.className = own === now ? 'on' : '';
+    b.onclick = () => { if (own === now) return; try { localStorage.setItem(KEY, own); } catch { /* the address keeps it */ } try { history.replaceState(null, '', '#' + own); } catch { location.hash = own; } b.textContent = own === 'pt' ? 'Um momento…' : 'One moment…'; location.reload(); };
+  }
+  const list = 'tex art school town castle icons logic cavern river india china japan egypt goettingen newengland kit village port africa greece altai babylon sea puzzles spirits contest realms valley cave chart abroad home beasts powers calc game'.split(' ').map(n => (pt ? 'pt/' : '') + n); if (pt) list.unshift('pt/words', 'pt/page');
+  for (const n of list) { const s = document.createElement('script'); s.src = n + '.js'; s.async = false; document.body.append(s); }
+})();
+</script>
 </body>
 </html>

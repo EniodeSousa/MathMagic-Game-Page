@@ -14,9 +14,9 @@ const Tex = (() => {
   const CLOSE = {'(': ')', '[': ']', '{': '}', '⟨': '⟩', '⌊': '⌋', '⌈': '⌉'};
   const BRACE = {'(': '(', ')': ')', '[': '[', ']': ']', '{': '\\{', '}': '\\}', '⟨': '\\langle ', '⟩': '\\rangle ', '⌊': '\\lfloor ', '⌋': '\\rfloor ', '⌈': '\\lceil ', '⌉': '\\rceil '};
   // names that belong to a formula when something to act on follows
-  const NAMES = new Set('sin cos tan sinh cosh exp log det dim lim max min inf sup gcd lcm Var Cov Corr E P tr div diag diam sgn deg Hom Ext Tor Ric scal ker im Res'.split(' '));
+  const NAMES = new Set('sin cos tan sinh cosh exp log det dim lim max min inf sup gcd lcm Var Cov Corr E P tr div diag diam sgn deg Hom Ext Tor Ric scal ker im Res sen senh mdc mmc'.split(' '));
   // words that stand for a quantity when they are next to a sign: "MSE = variance + bias²"
-  const NOUNS = new Set('observed expected projection variance bias content hook distance const stabiliser speed MSE Area'.split(' '));
+  const NOUNS = new Set('observed expected projection variance bias content hook distance const stabiliser speed MSE Area observado esperado projeção variância viés conteúdo gancho distância estabilizador velocidade Área'.split(' '));
   // products of letters; every other word is language
   const LETTERS = new Set('qb mt ei fh di fg dh eg ae ai cg qg pL bn dn cn sx px qx pt bj Bn au bu cu aY aS bB wt xy xyz xx yy yx yz xz ab abc ac bd ad bc aX bX bY cX cY bJ kH kV kE ny nx nt tS tX tY ta uv uu vv uw fg gf XY YX PQR EG Af Ag Ax Av Bx Mv Mx Xv Xw Xf Yf Tf Tg Tx Lf Jf ct ck cp cv cx cy bx bt bxy ax ay az ikx ij il jl jk ik ix iy inx gv gw gxg kx kt xI xJ yJ xv xw wT xt yt st rs pq qr hk mn nk np kn kp tx ty rt ds aB Te fu px bk vr cz AB BA CX DX AX Rx Au tP gH Hg hg Ev Hv Ew Hw Ty gx fv Xb aH bK um vn ma nb rx mM nP ky tv hx hH hy gZ fX NM bp Cy pb SA bi ji'.split(' '));
   const AFTER_A = /^(is|are|and|or|to|on|in|of|for|with|has|have|if|by|when|modulo|from|defines|defined|as|at|was|sends|over|times|divides|per|gives|acts|turns|minus|plus|into|the|inside)$/; // "a is …" speaks of the letter, "a bat …" does not
@@ -229,6 +229,14 @@ const Tex = (() => {
 
   /** Cuts a text into language (strings) and formulas ({tex, block}). */
   const read = (text, {answer = false, block = false, plain = text} = {}) => {
+    if (text.includes('⟦')) { // a translation: its formulas are marked, because the words around them are not English
+      let paren = 0;
+      return text.split(/⟦([^⟧]*)⟧/).map((source, i) => {
+        if (i % 2 === 0) { paren += source.split('(').length - source.split(')').length; return source; }
+        const T = scan(source), R = reader(T, false), one = R.formula(0), p = one && one.i === T.length ? one : R.list(0, T.length); if (!p || p.i !== T.length) return source;
+        return {tex: p.t, block: block && !paren && (p.matrix > 1 || (p.wide || p.big) && source.length > 13), source};
+      }).filter(s => s !== '');
+    }
     const T = scan(text), R = reader(T, answer), out = []; let from = 0, paren = 0;
     if (answer) { const p = R.formula(0) || null; if (p && p.i === T.length) return [{tex: p.t}]; const q = R.list(0, T.length); return q && q.i === T.length ? [{tex: q.t}] : [plain]; }
     for (let i = 0; i < T.length;) {
@@ -250,7 +258,7 @@ const Tex = (() => {
 
   /** Puts a text into an element, the formulas drawn. The plain words stay for screen readers. */
   const fill = (el, text, options = {}) => {
-    el.replaceChildren(); el.classList.remove('sums'); const K = document.getElementById('formulas')?.sheet && globalThis.katex, {plain = text} = options; let parts; try { parts = K ? read(text, options) : [plain]; } catch { parts = [plain]; }
+    el.replaceChildren(); el.classList.remove('sums'); const K = document.getElementById('formulas')?.sheet && globalThis.katex, {plain = text.replace(/[⟦⟧]/g, '')} = options; let parts; try { parts = K ? read(text, options) : [plain]; } catch { parts = [plain]; }
     const draw = tex => { const s = document.createElement('span'); K.render(tex, s, {displayMode: false, throwOnError: true, strict: false, output: 'htmlAndMathml'}); return s; };
     try {
       for (let i = 0; i < parts.length; i++) {
