@@ -5,24 +5,24 @@
  * drawn by KaTeX. Whatever is not understood, or everything if KaTeX did not load, stays the plain text it was.
  */
 const Tex = (() => {
-  const SUP = {'⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '−', '⁼': '=', '⁽': '(', '⁾': ')', 'ⁿ': 'n', 'ⁱ': 'i', 'ᵃ': 'a', 'ᵇ': 'b', 'ᶜ': 'c', 'ᵈ': 'd', 'ᵉ': 'e', 'ᶠ': 'f', 'ᵍ': 'g', 'ʰ': 'h', 'ʲ': 'j', 'ᵏ': 'k', 'ˡ': 'l', 'ᵐ': 'm', 'ᵒ': 'o', 'ᵖ': 'p', 'ʳ': 'r', 'ˢ': 's', 'ᵗ': 't', 'ᵘ': 'u', 'ᵛ': 'v', 'ʷ': 'w', 'ˣ': 'x', 'ʸ': 'y', 'ᶻ': 'z', 'ᵀ': 'ᵀ', 'ᴺ': 'N', '°': '°'};
+  const SUP = {'ᴸ': 'L', 'ᴿ': 'R', '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '−', '⁼': '=', '⁽': '(', '⁾': ')', 'ⁿ': 'n', 'ⁱ': 'i', 'ᵃ': 'a', 'ᵇ': 'b', 'ᶜ': 'c', 'ᵈ': 'd', 'ᵉ': 'e', 'ᶠ': 'f', 'ᵍ': 'g', 'ʰ': 'h', 'ʲ': 'j', 'ᵏ': 'k', 'ˡ': 'l', 'ᵐ': 'm', 'ᵒ': 'o', 'ᵖ': 'p', 'ʳ': 'r', 'ˢ': 's', 'ᵗ': 't', 'ᵘ': 'u', 'ᵛ': 'v', 'ʷ': 'w', 'ˣ': 'x', 'ʸ': 'y', 'ᶻ': 'z', 'ᵀ': 'ᵀ', 'ᴺ': 'N', '°': '°'};
   const SUB = {'₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', '₊': '+', '₋': '−', '₌': '=', '₍': '(', '₎': ')', 'ₐ': 'a', 'ₑ': 'e', 'ₕ': 'h', 'ᵢ': 'i', 'ⱼ': 'j', 'ₖ': 'k', 'ₗ': 'l', 'ₘ': 'm', 'ₙ': 'n', 'ₒ': 'o', 'ₚ': 'p', 'ᵣ': 'r', 'ₛ': 's', 'ₜ': 't', 'ᵤ': 'u', 'ᵥ': 'v', 'ₓ': 'x'};
   const GREEK = {α: 'alpha', β: 'beta', γ: 'gamma', δ: 'delta', ε: 'varepsilon', ζ: 'zeta', η: 'eta', θ: 'theta', κ: 'kappa', λ: 'lambda', μ: 'mu', ν: 'nu', ξ: 'xi', π: 'pi', ρ: 'rho', σ: 'sigma', τ: 'tau', φ: 'varphi', χ: 'chi', ψ: 'psi', ω: 'omega', Γ: 'Gamma', Δ: 'Delta', Θ: 'Theta', Λ: 'Lambda', Ξ: 'Xi', Σ: 'Sigma', Φ: 'Phi', Ψ: 'Psi', Ω: 'Omega', '∞': 'infty', '∂': 'partial', '∇': 'nabla', 'ℓ': 'ell', '⋯': 'cdots', '…': 'ldots', '∅': 'varnothing'};
   const BOARD = {'ℤ': 'Z', 'ℝ': 'R', 'ℚ': 'Q', 'ℂ': 'C', 'ℕ': 'N', '𝔽': 'F', '𝔸': 'A'};
-  const OPS = {'+': '+', '-': '-', '−': '-', '·': '\\cdot ', '×': '\\times ', '⊗': '\\otimes ', '⊕': '\\oplus ', '∧': '\\wedge ', '∨': '\\vee ', '∘': '\\circ ', '∗': '\\ast ', '±': '\\pm ', '∪': '\\cup ', '∩': '\\cap '};
+  const OPS = {'+': '+', '-': '-', '−': '-', '·': '\\cdot ', '×': '\\times ', '⊗': '\\otimes ', '⊕': '\\oplus ', '∧': '\\wedge ', '∨': '\\vee ', '∘': '\\circ ', '∗': '\\ast ', '±': '\\pm ', '∪': '\\cup ', '∩': '\\cap ', '#': '\\mathbin{\\#}'};
   const RELS = {'=': '=', '<': '<', '>': '>', '≤': '\\le ', '≥': '\\ge ', '≠': '\\ne ', '≡': '\\equiv ', '≅': '\\cong ', '≈': '\\approx ', '→': '\\to ', '↦': '\\mapsto ', '∈': '\\in ', '⊂': '\\subset ', '⊆': '\\subseteq ', '∝': '\\propto '};
-  const CLOSE = {'(': ')', '[': ']', '{': '}', '⟨': '⟩', '⌊': '⌋'};
-  const BRACE = {'(': '(', ')': ')', '[': '[', ']': ']', '{': '\\{', '}': '\\}', '⟨': '\\langle ', '⟩': '\\rangle ', '⌊': '\\lfloor ', '⌋': '\\rfloor '};
+  const CLOSE = {'(': ')', '[': ']', '{': '}', '⟨': '⟩', '⌊': '⌋', '⌈': '⌉'};
+  const BRACE = {'(': '(', ')': ')', '[': '[', ']': ']', '{': '\\{', '}': '\\}', '⟨': '\\langle ', '⟩': '\\rangle ', '⌊': '\\lfloor ', '⌋': '\\rfloor ', '⌈': '\\lceil ', '⌉': '\\rceil '};
   // names that belong to a formula when something to act on follows
-  const NAMES = new Set('sin cos tan sinh cosh exp log det dim lim max min inf sup gcd lcm Var Cov Corr E P tr div diag diam sgn deg Hom Ext Tor Ric scal ker im'.split(' '));
+  const NAMES = new Set('sin cos tan sinh cosh exp log det dim lim max min inf sup gcd lcm Var Cov Corr E P tr div diag diam sgn deg Hom Ext Tor Ric scal ker im Res'.split(' '));
   // words that stand for a quantity when they are next to a sign: "MSE = variance + bias²"
   const NOUNS = new Set('observed expected projection variance bias content hook distance const stabiliser speed MSE Area'.split(' '));
   // products of letters; every other word is language
-  const LETTERS = new Set('xy xyz xx yy yx yz xz ab abc ac bd ad bc aX bX bY cX cY bJ kH kV kE ny nx nt tS tX tY ta uv uu vv uw fg gf XY YX PQR EG Af Ag Ax Av Bx Mv Mx Xv Xw Xf Yf Tf Tg Tx Lf Jf ct ck cp cv cx cy bx bt bxy ax ay az ikx ij il jl jk ik ix iy inx gv gw gxg kx kt xI xJ yJ xv xw wT xt yt st rs pq qr hk mn nk np kn kp tx ty rt ds aB Te fu px bk vr cz AB BA CX DX AX Rx Au tP gH Hg hg Ev Hv Ew Hw Ty gx fv Xb aH bK um vn ma nb rx mM nP ky tv hx hH hy gZ fX NM bp Cy pb SA bi ji'.split(' '));
+  const LETTERS = new Set('qb mt ei fh di fg dh eg ae ai cg qg pL bn dn cn sx px qx pt bj Bn au bu cu aY aS bB wt xy xyz xx yy yx yz xz ab abc ac bd ad bc aX bX bY cX cY bJ kH kV kE ny nx nt tS tX tY ta uv uu vv uw fg gf XY YX PQR EG Af Ag Ax Av Bx Mv Mx Xv Xw Xf Yf Tf Tg Tx Lf Jf ct ck cp cv cx cy bx bt bxy ax ay az ikx ij il jl jk ik ix iy inx gv gw gxg kx kt xI xJ yJ xv xw wT xt yt st rs pq qr hk mn nk np kn kp tx ty rt ds aB Te fu px bk vr cz AB BA CX DX AX Rx Au tP gH Hg hg Ev Hv Ew Hw Ty gx fv Xb aH bK um vn ma nb rx mM nP ky tv hx hH hy gZ fX NM bp Cy pb SA bi ji'.split(' '));
   const AFTER_A = /^(is|are|and|or|to|on|in|of|for|with|has|have|if|by|when|modulo|from|defines|defined|as|at|was|sends|over|times|divides|per|gives|acts|turns|minus|plus|into|the|inside)$/; // "a is …" speaks of the letter, "a bat …" does not
 
   /* ---- words and signs ---- */
-  const RE = /(?<sp>\s+)|(?<num>\d+(?:\.\d+)?)|(?<sup>[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱᵃᵇᶜᵈᵉᶠᵍʰʲᵏˡᵐᵒᵖʳˢᵗᵘᵛʷˣʸᶻᵀᴺ°]+)|(?<sub>[₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ]+(?:\.[₀-₉]+)?)|(?<s>'s\b)|(?<pr>[′″‴]|'+(?!(?:s|th|re|ll)\b))|(?<w>[A-Za-zÀ-ÖØ-öø-ſ][\u0302\u0304]?(?:[A-Za-zÀ-ÖØ-öø-ſ]+(?:'(?:s|t|re|ll)\b)?)?)|(?<id>[\u0370-\u03ffℓ∞∂∇ℤℝℚℂℕ⋯…∅Ȳȳ][\u0302\u0304]?|𝔽|𝔸|𝒢|ℋ)|(?<ch>[^])/gu;
+  const RE = /(?<sp>\s+)|(?<num>\d+(?:\.\d+)?)|(?<sup>[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿⁱᵃᵇᶜᵈᵉᶠᵍʰʲᵏˡᵐᵒᵖʳˢᵗᵘᵛʷˣʸᶻᵀᴺᴸᴿ°]+)|(?<sub>[₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ]+(?:\.[₀-₉]+)?)|(?<s>'s\b)|(?<pr>[′″‴]|'+(?!(?:s|th|re|ll)\b))|(?<w>[A-Za-zÀ-ÖØ-öø-ſ][\u0302\u0304]?(?:[A-Za-zÀ-ÖØ-öø-ſ]+(?:'(?:s|t|re|ll)\b)?)?)|(?<id>[\u0370-\u03ffℓ∞∂∇ℤℝℚℂℕ⋯…∅Ȳȳ][\u0302\u0304]?|𝔽|𝔸|𝒢|ℋ)|(?<ch>[^])/gu;
   const scan = (s, tight) => {
     const out = []; let gap = false, m; RE.lastIndex = 0;
     while (RE.lastIndex < s.length && (m = RE.exec(s))) {
@@ -50,7 +50,7 @@ const Tex = (() => {
     const word = i => T[i]?.k === 'w';
     const article = i => { // the letter a or A, or the word?
       const x = T[i], y = T[i + 1]; if (tight || answer || !/^[aA]$/.test(x.v) || x.k !== 'id') return false;
-      if (!y || !y.gap || y.k === 'id' && T[i - 1]?.v === '(') return false; if (x.v === 'A' && /^(given|makes)$/.test(y.v) || y.v === 'boxes') return false; if (y.k === 'w') return !AFTER_A.test(y.v) && !NOUNS.has(y.v); if (y.k === 'ch') return !(OPS[y.v] || RELS[y.v] || y.v === '|' || y.v === '/'); return y.v !== '∂' && !y.d;
+      if (!y || !y.gap || y.k === 'id' && /^[([]$/.test(T[i - 1]?.v) || y.v === '(' && T[i + 2]?.v === 'mod') return false; if (x.v === 'A' && /^(given|makes)$/.test(y.v) || y.v === 'boxes') return false; if (y.k === 'w') return !AFTER_A.test(y.v) && !NOUNS.has(y.v); if (y.k === 'ch') return !(OPS[y.v] || RELS[y.v] || y.v === '|' || y.v === '/'); return y.v !== '∂' && !y.d;
     };
 
     /** indices, exponents and primes behind something */
@@ -85,10 +85,10 @@ const Tex = (() => {
     /** ( … ), [ … ], { … } and their like, only if everything inside is a formula */
     const group = (i, exponent) => {
       const o = T[i].v; let j = i, deep = 0;
-      for (; j < T.length; j++) { if (T[j].k !== 'ch') continue; if (CLOSE[T[j].v]) deep++; else if (')]}⟩⌋'.includes(T[j].v) && !--deep) break; }
+      for (; j < T.length; j++) { if (T[j].k !== 'ch') continue; if (CLOSE[T[j].v]) deep++; else if (')]}⟩⌋⌉'.includes(T[j].v) && !--deep) break; }
       if (j >= T.length || CLOSE[o] !== T[j].v && !('([)]'.includes(o) && '([)]'.includes(T[j].v))) return null;
       if (o === '[' && is(i + 1, '[') && near(i + 1) && is(j - 1, ']') && near(j)) { const g = reader(T, answer, tight).list(i + 2, j - 1); if (g && !/[[\]]/.test(g.t)) return {t: `\\llbracket ${g.t}\\rrbracket `, in: g.t, i: j + 1, list: true}; }
-      const rows = [[]]; let semi = false, comma = false; { let d = 0; for (let k = i + 1; k < j; k++) { const v = T[k].k === 'ch' ? T[k].v : ''; if (CLOSE[v]) d++; if (')]}⟩⌋'.includes(v) && v) d--; if (!d && v === ';') semi = true; if (!d && v === ',') comma = true; } }
+      const rows = [[]]; let semi = false, comma = false; { let d = 0; for (let k = i + 1; k < j; k++) { const v = T[k].k === 'ch' ? T[k].v : ''; if (CLOSE[v]) d++; if (')]}⟩⌋⌉'.includes(v) && v) d--; if (!d && v === ';') semi = true; if (!d && v === ',') comma = true; } }
       if (o === '[' && !comma) { // a matrix, or one line of numbers
         let k = i + 1, row = rows[0], fine = true; while (k < j && fine) { if (is(k, ';')) { rows.push(row = []); k++; continue; } const e = entry(k); if (!e || e.i > j) fine = false; else { row.push(e.t); k = e.i; } }
         if (fine && semi && rows.every(r => r.length === rows[0].length)) return {t: `\\begin{pmatrix}${rows.map(r => r.join('&')).join(rows.some(r => /frac/.test(r)) ? '\\\\[.4em]' : '\\\\')}\\end{pmatrix}\\mathclose{}`, in: '', i: j + 1, list: true, tall: true, matrix: rows.length};
@@ -265,7 +265,9 @@ const Tex = (() => {
     fit(el);
   };
   /** A long formula gets smaller until it fits, and can be pushed aside if that is not enough. */
-  const fit = el => { for (const s of el.querySelectorAll('.sum')) { s.style.fontSize = ''; const w = s.scrollWidth, c = s.clientWidth; if (c && w > c) s.style.fontSize = `${Math.max(.62, c / w * .98)}em`; } };
+  const fit = el => { for (const s of el.querySelectorAll('.sum')) { s.style.fontSize = ''; const w = s.scrollWidth, c = s.clientWidth; if (c && w > c) s.style.fontSize = `${Math.max(.62, c / w * .98)}em`; }
+    const room = el.clientWidth; if (room) for (const k of el.querySelectorAll('.katex')) { const s = k.parentElement; if (s.closest('.sum')) continue; s.style.fontSize = ''; const w = Math.max(0, ...[...k.querySelectorAll('.base')].map(b => b.offsetWidth)); if (w > room) s.style.fontSize = `${Math.max(.62, room / w * .98)}em`; } // a piece of a formula that no line can hold
+  };
   return {read, fill, fit};
 })();
 if (typeof module !== 'undefined') module.exports = Tex;

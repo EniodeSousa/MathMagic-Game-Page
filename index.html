@@ -50,9 +50,9 @@ p{margin:0}
 /* hud */
 #hud{pointer-events:none;color:#fff;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 #hud button{pointer-events:auto}
-#me{position:absolute;display:grid;grid-template-columns:56px minmax(0,1fr);gap:3px 10px;width:min(300px,42vw);align-items:center}
+#me{position:absolute;display:grid;grid-template-columns:56px minmax(0,1fr);gap:3px 19px;width:min(300px,42vw);align-items:center}
 #nm{font-weight:700;font-size:16px;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #1a1440,0 0 5px #1a1440,0 0 9px #1a1440}
-#lv{grid-row:span 4;width:56px;height:56px;background:var(--tile);color:var(--cobalt);border:3px solid var(--cobalt);outline:2px solid var(--tile);border-radius:3px;display:grid;place-content:center;text-align:center;font:400 30px/1 "IM Fell Double Pica",Georgia,serif}
+#lv{grid-row:span 4;width:56px;height:56px;background:var(--tile);color:var(--cobalt);border:3px solid var(--cobalt);outline:2px solid var(--tile);border-radius:3px;position:relative}#face{display:block;width:100%;height:100%}#lvn{position:absolute;right:-14px;bottom:2px;min-width:25px;height:25px;border-radius:13px;background:var(--cobalt);color:#fff;border:2px solid var(--tile);display:grid;place-content:center;font-size:14px;line-height:1;font-variant-numeric:tabular-nums}
 .bar{height:11px;background:#1a1440b3;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;width:100%;transform-origin:0 50%;background:#fff}
 #hp{height:14px}#hp i{background:#36c46f}#mp{height:10px}#mp i{background:#4da3ff}#qe i{background:#ffd34f}#xp,#qe{height:6px}#xp i{background:#e9ecff}
 #top{position:absolute;right:max(14px,env(safe-area-inset-right));display:flex;gap:10px}
@@ -124,10 +124,11 @@ body[data-state=book] :is(#pad,#stick,#note,#foe,#prompt,#top,#goal,#guide),body
 #topic{color:var(--cobalt);font-weight:700}
 #q{font-size:23px;line-height:1.3;font-weight:500;-webkit-user-select:text;user-select:text}
 #defs{margin:0;padding-inline-start:1.1em;font-size:16px;line-height:1.35;color:#33407c}
+#rules{display:grid;gap:7px;margin-top:8px;padding:8px 14px;background:#fffaf0;border:1px solid #c9930a;border-radius:4px;font-size:18px;line-height:1.45;font-weight:500}#rules:empty{display:none}#rules>div{padding-inline-start:1em;text-indent:-1em;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 #opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--wide,118px)),1fr));gap:8px}
 .katex{font-size:1.1em}.sums{line-height:1.5}.sum{display:block;text-align:center;overflow-x:auto;overflow-y:hidden;padding:8px 0 6px;white-space:nowrap;scrollbar-width:none}.tied{white-space:nowrap}
 #opts button{min-height:50px;background:#fff;border:2px solid var(--cobalt);border-radius:4px;font-size:18px;font-weight:500;padding:7px 6px;overflow-wrap:anywhere}
-#solve.words #q{font-size:20px;line-height:1.4;display:grid;gap:7px}#solve.words #opts{grid-template-columns:minmax(0,1fr)}#solve.words #opts button{text-align:start;padding:10px 14px;line-height:1.35;overflow-wrap:break-word}#byhand{font-size:15px;color:#33407c}#said .why{font-weight:500}
+#solve.words #q{font-size:20px;line-height:1.4;display:grid;grid-template-columns:minmax(0,1fr);gap:7px}#solve.words #opts{grid-template-columns:minmax(0,1fr)}#solve.words #opts button{text-align:start;padding:10px 14px;line-height:1.35;overflow-wrap:break-word}#byhand{font-size:15px;color:#33407c}#said .why{font-weight:500}
 #opts .right{background:#12934c;border-color:#12934c;color:#fff}#opts .wrong{background:var(--red);border-color:var(--red);color:#fff}
 #own{display:flex;gap:8px}#own input{flex:1;font:inherit;font-size:18px;min-height:48px;border:2px solid var(--cobalt);border-radius:4px;padding:0 12px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
 .do{background:var(--cobalt);color:#fff;font-weight:700;border-radius:4px;min-height:48px;padding:0 20px}
@@ -167,7 +168,7 @@ body[data-state=book] :is(#pad,#stick,#note,#foe,#prompt,#top,#goal,#guide),body
 
 <div id="hud" hidden>
   <div id="cross" hidden></div>
-  <div id="me"><div id="lv">1</div><div id="nm"></div><div class="bar" id="hp"><i></i></div><div class="bar" id="mp" role="img" aria-label="Mana"><i></i></div><div class="bar" id="xp"><i></i></div><div class="bar" id="qe"><i></i></div></div>
+  <div id="me"><div id="lv" role="img"><canvas id="face" width="168" height="168"></canvas><b id="lvn">1</b></div><div id="nm"></div><div class="bar" id="hp"><i></i></div><div class="bar" id="mp" role="img" aria-label="Mana"><i></i></div><div class="bar" id="xp"><i></i></div><div class="bar" id="qe"><i></i></div></div>
   <div id="goal"></div>
   <canvas id="sand" width="320" height="320" role="img" aria-label="The drawing on the sand, seen from above" hidden></canvas>
   <div id="foe" hidden><b></b><div class="bar"><i></i></div><div class="els"></div></div>
@@ -192,7 +193,7 @@ body[data-state=book] :is(#pad,#stick,#note,#foe,#prompt,#top,#goal,#guide),body
     <div id="opts"></div>
     <p id="byhand" hidden>Written and checked by hand. Lean has not verified this one.</p>
     <form id="own"><input id="mine" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your own answer" placeholder="Or write it: three halves, 2 sqrt 5"><button class="do">Cast</button></form>
-    <button class="do soft" id="hintb">Show a hint</button><p id="hint" hidden></p>
+    <button class="do soft" id="hintb">Show a hint</button><div id="hint" hidden><p id="tip"></p><div id="rules"></div></div>
   </div>
   <div class="page" id="result" hidden></div>
   <div class="page" id="spells" hidden></div>

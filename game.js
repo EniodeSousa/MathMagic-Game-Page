@@ -191,9 +191,20 @@
     floater(me.x, me.y + 2.9, me.z, `+${more} g of magic dust`, '#ffe08a', 1.3); play('levelup', .4); for (let i = 0; i < 5; i++) spark(me.x, me.y + .6 + i * .3, me.z, i % 2 ? '#ffe08a' : '#fff6da', 14, 2.4, 1.6, -1);
     if (!was.dust) lines.push({who: 'The Grimoire', text: `Do not sneeze! That is magic dust, ${more} grams of it. Only the great creatures of the sea and the air have any. I keep it between my pages: you find it at the top of the Spells page.`});
   }
+  /** The hero's face next to the bars: the head of the hero who walks about, seen from the front. */
+  let faced = '';
+  function portrait(c) {
+    if (faced === c) return; faced = c;
+    const N = 168, out = $('face').getContext('2d'), to = new T.WebGLRenderTarget(N, N, {samples: 4}), set = new T.Scene(), cam = new T.PerspectiveCamera(15.5, 1, .1, 10), body = Art.hero(c, {face: true}), px = new Uint8Array(N * N * 4), pic = out.createImageData(N, N), before = gl.getRenderTarget(), clear = gl.getClearColor(new T.Color()).clone(), alpha = gl.getClearAlpha();
+    const key = new T.DirectionalLight('#fff0d8', 2.4); key.position.set(-2, 2.2, -4); set.add(new T.HemisphereLight('#eef2ff', '#a88a78', 2), key, body.root);
+    cam.position.set(-.34, 1.62, -2.35); cam.lookAt(0, 1.66, 0);
+    gl.setRenderTarget(to); gl.setClearColor(new T.Color(c).lerp(new T.Color('#fff'), .72), 1); gl.clear(); gl.render(set, cam); gl.readRenderTargetPixels(to, 0, 0, N, N, px); gl.setRenderTarget(before); gl.setClearColor(clear, alpha);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) for (let i = 0; i < 4; i++) { const v = px[((N - 1 - y) * N + x) * 4 + i]; pic.data[(y * N + x) * 4 + i] = i < 3 ? 255 * (v / 255) ** (1 / 2.2) : 255; }
+    out.putImageData(pic, 0, 0); to.dispose(); set.traverse(o => { o.geometry?.dispose(); o.material?.dispose?.(); });
+  }
   function refresh() {
     hero = R.hero(); stable = R.mounts(); me.body?.armed(hero.wand > 0); weigh();
-    $('lv').textContent = hero.level; $('nm').textContent = hero.name || hero.title;
+    portrait(schoolColor()); $('lvn').textContent = hero.level; $('lv').ariaLabel = `${hero.name || hero.title}, level ${hero.level}`; $('nm').textContent = hero.name || hero.title;
     document.querySelector('#xp i').style.transform = `scaleX(${hero.needed ? hero.experience / hero.needed : 1})`;
     if (state !== 'title' && land.wild && hero.quests.some(q => { const g = stepOf(q); return g?.event === 'travel' && g.target === here; })) { R.notify('travel', here); hero = R.hero(); }
     findGoal(); haunts(); sayGoal();
@@ -2183,7 +2194,7 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
     const e = R.deal(d, source()); if (e.error) { $('q').textContent = e.error; return; }
     exercise = e; $('topic').textContent = e.topic; $('solve').classList.toggle('words', !!e.why); $('own').hidden = !!e.why; $('byhand').hidden = !e.why; $('q').replaceChildren();
     if (e.why) $('q').append(...e.question.split('\n').map(t => { const l = el('span'); Tex.fill(l, t); return l; })); else Tex.fill($('q'), e.question, {block: true});
-     Tex.fill($('hint'), e.hint); $('defs').replaceChildren(...e.definitions.map(t => { const li = el('li'); Tex.fill(li, t); return li; }));
+     Tex.fill($('tip'), e.hint); $('rules').replaceChildren(...e.formulas.map(t => { const d = el('div'); Tex.fill(d, t); return d; })); $('hintb').textContent = e.formulas.length ? 'Hint and formulas' : 'Show a hint'; $('defs').replaceChildren(...e.definitions.map(t => { const li = el('li'); Tex.fill(li, t); return li; }));
     $('opts').replaceChildren(...e.options.map((o, i) => { const b = el('button'); if (e.why) Tex.fill(b, o); else Tex.fill(b, o, {answer: true, plain: e.pretty[i]}); b.onclick = () => answer(o, b); return b; })); $('solve').scrollTop = 0; fitBook();
   }
   function answer(text, button) {
@@ -2259,7 +2270,7 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
       el('button', {className: 'do red', textContent: O ? 'Get up' : 'Back to the courtyard', onclick: closeBook})); $('book').classList.remove('exam'); tab('result'); $('result').scrollTop = 0; play(r.medal ? 'levelup' : 'page', .5);
   }
   /** The formulas have room, and the answers columns wide enough for the longest one. */
-  function fitBook() { if ($('book').hidden || !exercise) return; Tex.fit($('q')); if (exercise.why) return; const o = $('opts'); o.style.gridTemplateColumns = 'max-content'; const w = Math.max(118, ...[...o.children].map(b => b.offsetWidth)), all = o.clientWidth; o.style.gridTemplateColumns = ''; o.style.setProperty('--wide', `${Math.min(w, all)}px`); }
+  function fitBook() { if ($('book').hidden || !exercise) return; Tex.fit($('q')); for (const d of $('rules').children) { d.style.fontSize = ''; if (d.scrollWidth > d.clientWidth + 1) d.style.fontSize = `${Math.max(.75, d.clientWidth / d.scrollWidth * .98)}em`; } if (exercise.why) return; const o = $('opts'); o.style.gridTemplateColumns = 'max-content'; const w = Math.max(118, ...[...o.children].map(b => b.offsetWidth)), all = o.clientWidth; o.style.gridTemplateColumns = ''; o.style.setProperty('--wide', `${Math.min(w, all)}px`); }
   document.fonts?.addEventListener?.('loadingdone', fitBook); addEventListener('resize', fitBook);
   const setting = () => `⟦${exercise.key}⟧`; // the right answer inside a sentence, set as a formula
   /** Exercises in words say why; ⟦w3⟧ stands for the reason that goes with the fourth answer. */
@@ -2269,7 +2280,7 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
   const itWas = () => exercise.why ? `The right answer was: ${exercise.pretty[exercise.key]}` : `The answer was ${exercise.pretty[exercise.key]}.`;
   function said(s, good) { $('said').hidden = false; $('said').replaceChildren(...s.split(/⟦(w?\d+)⟧/).map((t, i) => { if (i % 2 === 0) return t; const x = el('span'); if (t[0] === 'w') { x.className = 'why'; Tex.fill(x, exercise.why[t.slice(1)]); } else Tex.fill(x, exercise.options[t], {answer: true, plain: exercise.pretty[t]}); return x; })); $('said').className = good ? 'good' : 'bad'; }
   $('next').onclick = () => { play('page', .4); if (contest) return turnSheet(); if (then) closeBook(); else deal(level); };
-  $('hintb').onclick = () => { $('hint').hidden = false; $('hintb').hidden = true; };
+  $('hintb').onclick = () => { $('hint').hidden = false; $('hintb').hidden = true; fitBook(); $('hint').scrollIntoView({block: 'nearest'}); };
   $('own').onsubmit = e => { e.preventDefault(); const t = $('mine').value.trim(); if (t) answer(t); };
   function listSpells() {
     const rows = hero.known.map(s => {
