@@ -2181,11 +2181,11 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
   function closeBook() { if ($('book').hidden) return; $('book').hidden = true; $('mine').blur(); if (state === 'book') state = 'play'; const p = asking; asking = facing = null; if (p?.earned) { p.earned = 0; gather(); refresh(); } hear(); }
   $('toclass').onclick = () => { const p = asking; closeBook(); if (p && !lesson) startClass(p); };
   $('shut').onclick = () => { if (!contest) return closeBook(); if ($('shut').dataset.sure) return handIn(); $('shut').dataset.sure = 1; $('shut').textContent = "Mesmo? Toque de novo"; setTimeout(() => { delete $('shut').dataset.sure; $('shut').textContent = contest ? "Entregar" : "Fechar"; }, 3000); };
-  function tab(t) { for (const n of ['solve', 'spells', 'quests', 'calc', 'dust', 'result']) { $(n).hidden = t !== n; $('t' + n)?.classList.toggle('on', t === n); } if (t === 'dust') { $('tspells').classList.add('on'); listDust(); } if (t === 'spells') listSpells(); if (t === 'quests') listQuests(); if (t === 'calc') reckon(); if (t === 'solve') fitBook(); }
+  function tab(t) { for (const n of ['solve', 'spells', 'quests', 'calc', 'dust', 'result']) { $(n).hidden = t !== n; $('t' + n)?.classList.toggle('on', t === n); } if (t === 'dust') { $('tspells').classList.add('on'); listDust(); } if (t === 'spells') listSpells(); if (t === 'quests') listQuests(); if (t === 'calc') showCalc(); if (t === 'solve') fitBook(); }
   $('tsolve').onclick = () => tab('solve'); $('tspells').onclick = () => tab('spells'); $('tquests').onclick = () => tab('quests'); $('tcalc').onclick = () => tab('calc');
   /** The calculator knows the exercise, and hands its result over to the answer. */
   const abacus = Calc.page($('calc'), {open: () => !!exercise && !exercise.why && !judged && !contest, use: s => { const m = $('mine'); m.value = /[(,]\s*$/.test(m.value) ? m.value + s : s; tab('solve'); $('own').scrollIntoView({block: 'nearest'}); }});
-  function reckon() { abacus.question.replaceChildren(); if (exercise && !exercise.why && !judged) Tex.fill(abacus.question, exercise.question, {block: true}); abacus.refresh(); Tex.fit(abacus.question); }
+  function showCalc() { abacus.question.replaceChildren(); if (exercise && !exercise.why && !judged) Tex.fill(abacus.question, exercise.question, {block: true}); abacus.refresh(); Tex.fit(abacus.question); }
   function tabs() {
     $('diff').replaceChildren(...["Fácil", "Moderado", "Difícil"].map((n, i) => { const other = asking && !asking.ask.own, s = other ? null : hero.next[i], b = el('button', {className: i === level ? 'on' : ''}, el('b', {textContent: n}), s ? `ensina ${s.name} (${Pt.w((s.effect || s.element))})` : !hero.known.some(k => k.weapon) ? `${[2, 3, 6][i]} de experiência` : `+${i + 1} de dano num feitiço`); b.onclick = () => deal(i); return b; })); askedBy();
     const w = stable.find(m => m.id === hero.binding); $('bond').hidden = !w; if (w) $('bond').textContent = `${w.spell}: ${w.done} de ${w.proofs} exercícios difíceis resolvidos diante ${Pt.de(Pt.o(w.name))}.${level < 2 ? " Só contam os difíceis." : ''}`;
@@ -2198,7 +2198,7 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
     exercise = e; $('topic').textContent = e.topic; $('solve').classList.toggle('words', !!e.why); $('own').hidden = !!e.why; $('byhand').hidden = !e.why; $('q').replaceChildren();
     if (e.why) $('q').append(...e.question.split('\n').map(t => { const l = el('span'); Tex.fill(l, t); return l; })); else Tex.fill($('q'), e.question, {block: true});
      Tex.fill($('tip'), e.hint); $('rules').replaceChildren(...e.formulas.map(t => { const d = el('div'); Tex.fill(d, t); return d; })); $('hintb').textContent = e.formulas.length ? "Dica e fórmulas" : "Ver uma dica"; $('defs').replaceChildren(...e.definitions.map(t => { const li = el('li'); Tex.fill(li, t); return li; }));
-    $('opts').replaceChildren(...e.options.map((o, i) => { const b = el('button'); if (e.why) Tex.fill(b, o); else Tex.fill(b, o, {answer: true, plain: e.pretty[i]}); b.onclick = () => answer(o, b); return b; })); $('solve').scrollTop = 0; fitBook(); if (!$('calc').hidden) reckon();
+    $('opts').replaceChildren(...e.options.map((o, i) => { const b = el('button'); if (e.why) Tex.fill(b, o); else Tex.fill(b, o, {answer: true, plain: e.pretty[i]}); b.onclick = () => answer(o, b); return b; })); $('solve').scrollTop = 0; fitBook(); if (!$('calc').hidden) showCalc();
   }
   function answer(text, button) {
     if (!exercise || judged) return; if (contest) return sheetAnswer(text, button);
@@ -2354,7 +2354,7 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
   const FIELDS = [['algebra', "Algebrista", "Grupos, anéis, simetria"], ['geometry', "Geômetra", "Curvas, variedades, curvatura"], ['analysis', "Analista", "Limites, medida, equações"], ['probability', "Probabilista", "Acaso, cadeias, martingales"], ['combinatorics', "Combinatorista", "Contagem, grafos, configurações"], ['statistics', "Estatístico(a)", "Amostras, testes, regressão"]];
   const picture = id => { const s = el('span', {className: 'pic'}); s.innerHTML = `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="${ICONS[id]}"/></svg>`; return s.firstChild; };
   const LATER = {algebra: 'voo', geometry: "criaturas chamadas por um desenho", analysis: "duplos de você", probability: "uma moeda da sorte", combinatorics: "três feitiços em um", statistics: "mais vida e mana"};
-  let making = false, moving = false, called = '', dropping = '';
+  let making = false, moving = false, called = '', dropping = '', news = '';
   $('fields').replaceChildren(...FIELDS.map(([id, name, say], i) => {
     const b = el('button', {}, picture(id), el('b', {textContent: name}), el('span', {textContent: say}), el('small', {textContent: "Mais tarde: " + LATER[id]}));
     b.onclick = () => { R.start(i, Math.floor(Math.random() * 2 ** 40)); R.name(called || $('heroname').value); heroId = 'h' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); saved = null; begin(true); }; return b;
@@ -2362,8 +2362,8 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
   /** Who is there already, the one played last in front, and room for one more. */
   function showHeroes() {
     if (state !== 'title') return; const all = roster(); if (!all.length) { making ||= 'alone'; dropping = ''; } else if (making === 'alone' && !called && !$('heroname').value) making = false; // the first heroes may come in from the store a moment later
-    $('band').hidden = making || moving; $('fresh').hidden = !making || moving; $('ferry').hidden = !moving; $('move').hidden = moving; $('take').hidden = !all.length; $('back').hidden = !moving && !(making && all.length); $('back').textContent = all.length ? "Voltar aos seus heróis" : "Voltar"; $('drop').hidden = !all.length || !!making || moving; $('drop').textContent = dropping ? "Ficar com todos" : "Remover um herói";
-    $('bandsay').textContent = dropping ? "Qual herói deve ser removido?" : all.length > 1 ? "Quem entra na selva hoje?" : "Que bom ver você de novo.";
+    $('band').hidden = making || moving; $('fresh').hidden = !making || moving; $('ferry').hidden = !moving; $('move').hidden = moving; $('take').hidden = !all.length; $('back').hidden = !moving && !(making && all.length); $('back').textContent = all.length ? "Voltar aos seus heróis" : "Voltar"; $('drop').hidden = !all.length || !!making || moving; $('drop').textContent = dropping ? "Ficar com todos" : "Remover um herói"; $('old').hidden = !resettled || !!all.length && !moving;
+    $('bandsay').textContent = dropping ? "Qual herói deve ser removido?" : news || (all.length > 1 ? "Quem entra na selva hoje?" : "Que bom ver você de novo.");
     $('heroes').replaceChildren(...all.map((h, i) => {
       const [id, title] = FIELDS[h.field] || FIELDS[0], name = h.name || "Ainda sem nome", sure = dropping === h.id, b = el('button', {className: dropping ? 'drop' : i ? '' : 'last'}, picture(id), el('b', {textContent: name}), el('span', {textContent: sure ? "Toque de novo para remover de vez" : `${title}, nível ${h.level}`})); if (!i) b.id = 'go';
       b.onclick = () => { if (!dropping) return choose(h); if (!sure) { dropping = h.id; return showHeroes(); } remove(h); }; return b;
@@ -2389,18 +2389,35 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
   $('copy').onclick = async () => { const t = wrapped(parcel()); try { await navigator.clipboard.writeText(t); told("Copiado. Cole num e-mail para você, e de lá na caixa abaixo no outro aparelho.", true); } catch { $('parcel').value = t; $('parcel').select(); told("Copie o texto da caixa abaixo, ele todo.", true); } };
   function unpack(text) {
     let list; try { const t = text.trim(); list = JSON.parse(t.startsWith('{') ? t : opened_(t)).heroes; if (!Array.isArray(list)) throw 0; } catch { return told("Não há heróis aí. Pegue o texto inteiro, ou o arquivo como foi enviado."); }
+    const {fresh, same} = lodge(list); $('parcel').value = ''; showHeroes(); told(fresh ? `${fresh === 1 ? "Um herói chegou" : fresh + " heróis chegaram"}.${same ? " Os outros já estavam aqui." : ''}` : same ? "Esses heróis já estão aqui, e não veio nada mais novo com eles." : "Não há heróis aí.", !!fresh);
+  }
+  /** Lets heroes from elsewhere in. One that is here already only changes if the other is newer. */
+  function lodge(list) {
     let fresh = 0, same = 0; for (const x of list.slice(0, 200)) {
       const id = String(x?.id), h = /^[\w-]{1,40}$/.test(id) && x.at < 1e14 ? record(x, id) : null, mine = heroes[id]; try { if (!h || h.gone || !JSON.parse(h.text).hero) continue; } catch { continue; }
       if (mine && !mine.gone && mine.at >= h.at) { same++; continue; } if (mine?.gone) h.at = Date.now(); put(h); dirty.add(id); fresh++;
     }
-    push(); saved = roster()[0] || null; making = false; $('parcel').value = ''; showHeroes(); told(fresh ? `${fresh === 1 ? "Um herói chegou" : fresh + " heróis chegaram"}.${same ? " Os outros já estavam aqui." : ''}` : same ? "Esses heróis já estão aqui, e não veio nada mais novo com eles." : "Não há heróis aí.", !!fresh);
+    push(); saved = roster()[0] || null; making = false; return {fresh, same};
+  }
+  // ---------------------------------------------------------------- the game page at a new address: the heroes come over from the old one (Web/ferry.js)
+  const OLD = 'https://eniodesousa.github.io/MathMagic-Game-Page/', resettled = !window.claude && location.protocol === 'https:' && !/github\.io$|claude/.test(location.hostname);
+  if (location.href.startsWith(OLD)) navigator.serviceWorker?.register('ferry.js').catch(() => { /* then by file, as from any device */ });
+  $('old').onclick = () => { $('old').textContent = "Um momento…"; location.href = OLD + '#bring'; };
+  async function unload() {
+    const m = /^#(?:(?:en|pt)&heroes=([tz])([\w-]+)|bring|nobody)$/.exec(location.hash); if (!m) return; try { history.replaceState(null, '', location.pathname + location.search); } catch { /* the address stays long */ }
+    let n = {fresh: 0, same: 0}; try {
+      const bytes = Uint8Array.from(atob((m[2] || '').replace(/-/g, '+').replace(/_/g, '/')), c => c.codePointAt(0)), body = m[1] === 'z' ? new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate')) : bytes;
+      n = lodge(JSON.parse(await new Response(body).text()).heroes);
+    } catch { /* nobody came */ }
+    if (n.fresh || n.same) { news = n.fresh === 1 ? "Seu herói já se mudou para cá, com tudo o que aprendeu até agora." : n.fresh ? `Seus ${n.fresh} heróis já se mudaram para cá, com tudo o que aprenderam até agora.` : ''; return showHeroes(); }
+    moving = true; showHeroes(); told("Nenhum herói veio do endereço antigo. Eles moram no navegador em que foram jogados. Se você tem uma cópia deles, abra aqui.");
   }
   $('open').onclick = () => $('file').click(); $('file').onchange = async () => { const f = $('file').files[0]; $('file').value = ''; if (f) unpack(f.size < 8e6 ? await f.text() : ''); };
   $('unpack').onclick = () => unpack($('parcel').value);
   $('drop').onclick = () => { dropping = dropping ? '' : 'one'; showHeroes(); };
 
   function title() {
-    climbDown(true); dismiss(); clearFoes(); show3d('trail'); Art.nightfall(land, false); clearFolk(); ride = null; trip = null; $('chart').hidden = $('gatelock').hidden = $('draw').hidden = $('end').hidden = true; then = null; calling = 0; asked = false; lines.length = 0; state = 'title'; $('title').hidden = false; $('hud').hidden = true; $('dark').style.opacity = 0; music('');
+    climbDown(true); dismiss(); clearFoes(); show3d('trail'); Art.nightfall(land, false); clearFolk(); ride = null; trip = null; $('chart').hidden = $('gatelock').hidden = $('draw').hidden = $('end').hidden = true; then = null; calling = 0; asked = false; lines.length = 0; state = 'title'; news = ''; $('title').hidden = false; $('hud').hidden = true; $('dark').style.opacity = 0; music('');
     if (me.body) scene.remove(me.body.root); me.body = Art.hero('#2f6fff'); scene.add(me.body.root); me.x = -38; me.z = Art.pathZ(-38) - .6; me.y = ground(me.x, me.z); me.yaw = -PI / 2 - .25; me.up = 0; me.down = 0;
     for (const [id, x, z] of [['saci', -33.2, -1.7], ['lobisomem', -30.5, 1.9], ['cuca', -28.4, -.7]]) { const f = summon(id, x, Art.pathZ(x) + z); if (f) f.yaw = PI / 2 + .15; }
     $('heroname').value = called = dropping = ''; making = moving = false; showHeroes(); showName(); showKept();
@@ -2485,7 +2502,7 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
     if (cam.shift > 1) camera.setViewOffset(innerWidth, innerHeight, port ? 0 : cam.shift, port ? cam.shift : 0, innerWidth, innerHeight); else if (camera.view?.enabled) camera.clearViewOffset();
     land.haunt?.update(clock + now / 4000, min(.1, real), me); land.update(clock + now / 4000, camera.position, me); crackle(land.fires && state !== 'menu' && state !== 'title' ? land.near(me.x, me.z) : 0);
   }
-  title(); titleUp(); requestAnimationFrame(frame); $('wait').hidden = true;
+  title(); titleUp(); requestAnimationFrame(frame); unload().finally(() => { $('wait').hidden = true; });
   const hot = window.claude?.hot; hot?.ready?.(d => { const h = record(d?.saved, String(d?.saved?.id || 'save')); if (h && h.at >= (heroes[h.id]?.at || 0)) { put(h); showHeroes(); } });
 
   window.mathmagicDebug = {usePower, wings: () => wings, doubles: () => doubles, coins: () => coins, endPowers, openSheet, joinDot, sheet: () => sheet, askSpirit, haunts, openBag, faceFire, embers, burning: () => blazeStep(), deeds: () => deeds, stage: () => stage(), askGate, realmQuest, lungs: v => (v === undefined ? lungs : lungs = v), clockLeft: v => (v === undefined ? clockLeft : clockLeft = v), contestDesk, flock: () => flock, deepStep, faces: () => faces, askFace, question, asking: () => asking, aide: () => aide, steed: () => steed, pets: () => pets, drawn: () => drawn, dens: () => dens, stable: () => stable, rideOut, climbDown, keepIn, ground, scene, skies, sight, lookTo, quiz: () => quiz, beads: () => beads, beams: () => beams, lamp: () => lamp_, organ: () => organ_, census: () => census_, reckon: () => reckon_, wander: () => wander_, grind: () => grind_, struck, unmask, settle, due, rings: () => rings_, blasts: () => blasts, trip: () => trip, bout: () => bout, trying, sail, ride: () => ride, nightNow, aboard, gl, use, folk: () => folk, mates: () => mates, lesson: () => lesson, here: () => here, arrive, goal: () => goal, startFight, land: () => land,  cast, roll, jump, turnBack, input, shots: () => shots, run: s => { for (let i = 0; i < s * 60; i++) advance(1 / 60, performance.now()); },  save, chapter, refresh, exercise: () => exercise, me, cam, foes: () => foes, R, hero: () => hero, state: () => state, summon, F};

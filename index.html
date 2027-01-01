@@ -257,7 +257,7 @@ body[data-state=book] :is(#pad,#stick,#note,#foe,#prompt,#top,#goal,#guide),body
       <p id="ask">What will your hero study?</p><div id="fields"></div></div>
     <div id="ferry" hidden><div id="take"><p>Take your heroes with you</p><span>All of them in one file or one text. Send it to yourself, by e-mail for example.</span><div><button id="send">Send or save the file</button><button id="copy">Copy as text</button></div></div>
       <div><p>Bring heroes here</p><div><button id="open">Open a file</button><input id="file" type="file" accept=".txt,.json,text/plain" hidden></div><label for="parcel">Or paste the text:</label><div><textarea id="parcel" rows="2" autocomplete="off" spellcheck="false"></textarea><button id="unpack">Bring them in</button></div></div><p id="ferrysay" role="status"></p></div>
-    <div id="line"><button id="back" hidden>Back to your heroes</button><button id="move">Move heroes to another device</button><button id="drop" hidden>Remove a hero</button><span id="kept" role="status"></span></div>
+    <div id="line"><button id="back" hidden>Back to your heroes</button><button id="old" hidden>Bring my heroes from the old address</button><button id="move">Move heroes to another device</button><button id="drop" hidden>Remove a hero</button><span id="kept" role="status"></span></div>
     <div id="foot"><span>The whole main story, levels 1 to 10: from the jungle trail to the trial and the escape, six journeys abroad, to India, China, Japan, Egypt, Germany and New England, and the return to Rio. And five side journeys: Timbuktu, in Mali, the island of Crete, the Altai mountains, the ruins of Babylon, and the open sea.</span><claude-share></claude-share></div></div>
 </section>
 <div id="dark"></div>
@@ -270,7 +270,7 @@ body[data-state=book] :is(#pad,#stick,#note,#foe,#prompt,#top,#goal,#guide),body
 // The game in two languages: the Portuguese scripts are copies made by Tools/translate, in the folder pt. What was chosen counts, then what the browser speaks; whoever already has heroes here keeps English.
 (() => {
   const KEY = 'mathmagic.language', known = () => { try { return Object.keys(localStorage).some(k => k.startsWith('mathmagic.hero.') || k === 'mathmagic.save'); } catch { return false; } };
-  let chosen = ''; try { chosen = localStorage.getItem(KEY) || ''; } catch { /* private window */ } if (/^#(en|pt)$/.test(location.hash)) chosen = location.hash.slice(1);
+  let chosen = ''; try { chosen = localStorage.getItem(KEY) || ''; } catch { /* private window */ } const said = /^#(en|pt)(&heroes=.*)?$/.exec(location.hash); if (said) { chosen = said[1]; if (said[2]) try { localStorage.setItem(KEY, chosen); } catch { /* for this time only */ } }
   const now = chosen === 'pt' || chosen === 'en' ? chosen : /^pt\b/i.test(navigator.language || '') && !known() ? 'pt' : 'en', pt = now === 'pt';
   if (pt) { document.documentElement.lang = 'pt-BR'; document.getElementById('waitsay').textContent = 'Acendendo as lâmpadas ao longo da trilha'; }
   for (const b of document.querySelectorAll('#tongue button')) {

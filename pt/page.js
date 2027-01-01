@@ -77,6 +77,7 @@
  "Or paste the text:": "Ou cole o texto:",
  "Bring them in": "Trazer",
  "Back to your heroes": "Voltar aos seus heróis",
+ "Bring my heroes from the old address": "Trazer meus heróis do endereço antigo",
  "Move heroes to another device": "Levar heróis para outro aparelho",
  "Remove a hero": "Remover um herói",
  "The whole main story, levels 1 to 10: from the jungle trail to the trial and the escape, six journeys abroad, to India, China, Japan, Egypt, Germany and New England, and the return to Rio. And five side journeys: Timbuktu, in Mali, the island of Crete, the Altai mountains, the ruins of Babylon, and the open sea.": "A história principal inteira, níveis 1 a 10: da trilha da selva ao julgamento e à fuga, seis viagens ao exterior, à Índia, à China, ao Japão, ao Egito, à Alemanha e à Nova Inglaterra, e a volta ao Rio. E cinco viagens paralelas: Tombuctu, no Mali, a ilha de Creta, as montanhas do Altai, as ruínas da Babilônia, e o mar aberto.",
