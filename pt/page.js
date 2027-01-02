@@ -42,7 +42,7 @@
  "Your hero’s name": "Nome do seu herói",
  "Change": "Mudar",
  "Sound: on": "Som: ligado",
- "Save and choose another hero": "Salvar e escolher outro herói",
+ "Save and go to the hero selection": "Salvar e escolher o herói",
  "Move": "Andar",
  "left thumb, or W A S D": "polegar esquerdo, ou W A S D",
  "Look and aim": "Olhar e mirar",
