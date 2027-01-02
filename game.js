@@ -30,7 +30,7 @@
     const wrong = R.init(); if (wrong) throw new Error(wrong);
   } catch (e) { return fail('The grimoire could not be read (' + e.message + '). Open the page again.'); }
   /** The exercises of the hero's level, fetched once. */
-  async function chapter(who = '') { const p = R.chapter(who); if (!R.has(p)) R.file(p, await fetchText(p)); }
+  async function chapter(who = '') { if (who === 'imo') return; const p = R.chapter(who); if (!R.has(p)) R.file(p, await fetchText(p)); }
 
   // ================================================================ saving: here at once, and in the player's own storage on claude.ai
   // Every hero has a save of their own. KEY holds the one played last; the first hero of an older version of the game is called 'save'.
@@ -2195,7 +2195,7 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
     level = d; judged = false; exercise = null; tabs(); $('said').hidden = $('next').hidden = $('hint').hidden = true; $('hintb').hidden = !!contest; $('mine').value = '';
     try { await chapter(source()); } catch { $('q').textContent = 'This chapter could not be fetched. Check the connection, then choose a difficulty again.'; $('opts').replaceChildren(); return; }
     const e = R.deal(d, source()); if (e.error) { $('q').textContent = e.error; return; }
-    exercise = e; $('topic').textContent = e.topic; $('solve').classList.toggle('words', !!e.why); $('own').hidden = !!e.why; $('byhand').hidden = !e.why; $('q').replaceChildren();
+    exercise = e; const real = contest?.paper[contest.i].year ? contest.paper[contest.i] : null; $('topic').textContent = real ? `International Mathematical Olympiad ${real.year}, Problem ${real.number}` : e.topic; $('byhand').textContent = real ? 'This is a real problem of the International Mathematical Olympiad, told in our own words. The answers to choose from and the explanations are ours. Lean has not checked them here.' : 'Written and checked by hand. Lean has not verified this one.'; $('solve').classList.toggle('words', !!e.why); $('own').hidden = !!e.why; $('byhand').hidden = !e.why; $('q').replaceChildren();
     if (e.why) $('q').append(...e.question.split('\n').map(t => { const l = el('span'); Tex.fill(l, t); return l; })); else Tex.fill($('q'), e.question, {block: true});
      Tex.fill($('tip'), e.hint); $('rules').replaceChildren(...e.formulas.map(t => { const d = el('div'), name = e.why && /^[^:;.=≅≤({[⟦]{2,70}[^\s:]:(?= )/.exec(t)?.[0] || '', s = el('span'); Tex.fill(s, t.slice(name.length)); d.append(...(name ? [el('b', {textContent: name})] : []), s); return d; })); $('hintb').textContent = e.why ? 'Hint and theorems' : e.formulas.length ? 'Hint and formulas' : 'Show a hint'; $('defs').replaceChildren(...e.definitions.map(t => { const li = el('li'); Tex.fill(li, t); return li; }));
     $('opts').replaceChildren(...e.options.map((o, i) => { const b = el('button'); if (e.why) Tex.fill(b, o); else Tex.fill(b, o, {answer: true, plain: e.pretty[i]}); b.onclick = () => answer(o, b); return b; })); $('solve').scrollTop = 0; fitBook(); if (!$('calc').hidden) showCalc();
@@ -2232,7 +2232,7 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
   // ---------------------------------------------------------------- the olympiad of the school: ten problems a day, from all six fields, against the clock
   let contest = null;
   /** Whose book is open: that of a field for the olympiad, of whoever asks, or the hero's own. */
-  const source = () => contest ? 'field:' + contest.paper[contest.i].field : asking?.id || '', MEDALS = ['', 'Bronze', 'Silver', 'Gold'], KIND = ['easy', 'moderate', 'hard'], FELLOWS = [['Benedita Alves', .82, .7], ['Tomás Figueira', .7, .5], ['Raimundo Sá', .62, .9], ['Caetano Lima', .55, .4], ['Otília Prado', .75, .3], ['Zulmira Reis', .48, .8], ['Dinis Falcão', .38, .6]];
+  const source = () => contest ? contest.paper[contest.i].year ? 'imo' : 'field:' + contest.paper[contest.i].field : asking?.id || '', MEDALS = ['', 'Bronze', 'Silver', 'Gold'], KIND = ['easy', 'moderate', 'hard'], FELLOWS = [['Benedita Alves', .82, .7], ['Tomás Figueira', .7, .5], ['Raimundo Sá', .62, .9], ['Caetano Lima', .55, .4], ['Otília Prado', .75, .3], ['Zulmira Reis', .48, .8], ['Dinis Falcão', .38, .6]];
   const clockSay = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const NUMBERS = ['', 'one', 'two', 'three'], CHOCOLATE = ['bar of chocolate', 'bars of chocolate'];
   function contestDesk() {
@@ -2241,22 +2241,24 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
     if (alive().some(f => f.hunt)) return; const key = O ? 'sat.' + here : 'sat', first = !deeds[key]; play('page', .4);
     if (O) lines.push(...(first ? O.open : [pick(O.again)]).map(text => ({who, text})));
     else lines.push(...(first ? [{who: 'Headmaster Lucas', text: 'Every day, before the bell, everybody sits down here. Ten problems from all six departments: four easy, four moderate and two hard. Nobody knows which ones, not even the departments.'}, {who: 'Headmaster Lucas', text: 'A right answer gives 7 points, and a quick one up to 3 more. You have one attempt for each. The medals are made of chocolate: one bar for bronze, two for silver, three for gold.'}] : [{who: 'Headmaster Lucas', text: pick(['Pencils up. Ten problems, one attempt each. The sand is running!', 'Ten problems, all six departments. Read them twice and answer once. Begin!', 'Good morning. The paper is fresh, and so is the chocolate. Begin!'])}]));
-    then = () => { deed(key, true); return sitContest(O); }; talk();
+    if (!deeds.imo) lines.push({who, text: 'One more thing. The last problem, and sometimes the last two, are not ours. Sheets of paper keep falling out of the hourglass, with years on them that have not come yet: 1959, 1988, 2026.'}, {who, text: 'All of them say “International Mathematical Olympiad”. Whoever they were meant for had an hour and a half for each. You get answers to choose from, and more sand than usual.'});
+    then = () => { deed(key, true); deed('imo', true); return sitContest(O); }; talk();
   }
   const then_ring = id => { const O = R.olympiad(id); if (O.name) note(`${O.name} ${/Askers$|Cells$/.test(O.name) ? 'are' : 'is'} held here today, ${SITES[id].where}. Sit down whenever you like.`, 5); };
   async function sitContest(O) {
-    const c = R.contest(Math.floor(Math.random() * 2 ** 40), here); if (!c.paper) return; const S = land.seat || {x: land.DESK[0], z: land.DESK[1], yaw: PI};
+    try { if (!R.has('imo.json')) R.file('imo.json', await fetchText('imo.json')); } catch { /* then the whole paper comes from the books */ }
+    if (contest || state !== 'play') return; const c = R.contest(Math.floor(Math.random() * 2 ** 40), here); if (!c.paper) return; const S = land.seat || {x: land.DESK[0], z: land.DESK[1], yaw: PI};
     release(); endPowers(); if (steed) climbDown(true); me.x = S.x; me.z = S.z; me.y = ground(me.x, me.z); me.yaw = cam.yaw = S.yaw; cam.x = me.x + sin(S.yaw) * 5.8; cam.z = me.z + cos(S.yaw) * 5.8; cam.pitch = .2; asking = null; contest = {paper: c.paper, i: 0, t: 0, points: 0, marks: [], own: O};
     state = 'book'; noteLeft = 0; $('note').style.opacity = 0; $('book').hidden = false; $('book').classList.add('exam'); $('shut').textContent = 'Hand in'; toll(.3); tab('solve'); await deal(c.paper[0].difficulty);
   }
   /** The sand runs only while a problem lies on the desk. */
   function stepContest(dt) {
     if (!contest || state !== 'book') return; const p = contest.paper[contest.i]; if (exercise && !judged && !document.hidden) contest.t += dt; const k = contest.t / p.par, worth = k <= 1 ? 3 : k <= 2 ? 2 : k <= 3 ? 1 : 0;
-    words($('sitting').children[0], `Problem ${contest.i + 1} of 10: ${p.field}, ${KIND[p.difficulty]}`); words($('sitting').children[1], clockSay(contest.t)); $('sitting').querySelector('i').style.transform = `scaleX(${clamp(1 - k / 3, 0, 1)})`; $('sitting').querySelector('.bar').title = `${7 + worth} points now`;
+    words($('sitting').children[0], p.year ? `Problem ${contest.i + 1} of 10: IMO ${p.year}, a real one` : `Problem ${contest.i + 1} of 10: ${p.field}, ${KIND[p.difficulty]}`); words($('sitting').children[1], clockSay(contest.t)); $('sitting').querySelector('i').style.transform = `scaleX(${clamp(1 - k / 3, 0, 1)})`; $('sitting').querySelector('.bar').title = `${7 + worth} points now`;
   }
   function sheetAnswer(text, button) {
     const p = contest.paper[contest.i], o = R.answer(p.difficulty, text, '', source()); if (o.error) return said(o.error, false); judged = true;
-    const points = R.contestMark(o.right ? 1 : 0, contest.t); contest.points += points; contest.marks.push({field: p.field, right: o.right, points, t: contest.t}); const picked = [...$('opts').children].indexOf(button); $('opts').children[exercise.key].classList.add('right'); if (!o.right && button) button.classList.add('wrong'); refresh(); play(o.levelUp ? 'levelup' : o.right ? 'solved' : 'fizzle', .5);
+    const points = R.contestMark(o.right ? 1 : 0, contest.t); contest.points += points; contest.marks.push({field: p.year ? `IMO ${p.year}, Problem ${p.number} (${p.field})` : p.field, right: o.right, points, t: contest.t}); const picked = [...$('opts').children].indexOf(button); $('opts').children[exercise.key].classList.add('right'); if (!o.right && button) button.classList.add('wrong'); refresh(); play(o.levelUp ? 'levelup' : o.right ? 'solved' : 'fizzle', .5);
     let s = o.right ? `Correct, in ${clockSay(contest.t)}: ${points} points.${because(picked)}` : `Not so.${verdict(picked)}`; if (o.learned) s += ` You learned ${o.learned.name}.`; if (o.levelUp) s += ` You reach level ${o.level}!`; s += ` Together: ${contest.points}.`;
     said(s, o.right); $('next').textContent = contest.i < 9 ? 'Next problem' : 'Hand in the paper'; $('next').hidden = false; $('next').scrollIntoView({block: 'nearest'}); $('mine').blur();
   }
