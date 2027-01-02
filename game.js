@@ -17,8 +17,8 @@
   const S = 'string', N = 'number', wrap = (n, r, ...a) => M.cwrap('mm_' + n, r, a), json = f => (...a) => JSON.parse(f(...a));
   const R = {
     file: wrap('file', null, S, S), has: wrap('has_file', N, S), init: wrap('init', S), start: wrap('new', null, N, N), name: wrap('name', null, S), address: wrap('address', S, S), load: wrap('load', S, S), save: wrap('save', S), hero: json(wrap('hero', S)), lines: json(wrap('lines', S)),
-    notify: wrap('notify', null, S, S), riddle: wrap('riddle', N, S), chapter: wrap('chapter', S, S), deal: json(wrap('deal', S, N, S)), answer: json(wrap('answer', S, N, S, S, S)), asker: json(wrap('asker', S, S)), helpers: json(wrap('helpers', S, S)), help: wrap('help', N, S), slot: wrap('slot', null, N, S), floats: wrap('floats', N), tick: wrap('tick', null, N),
-    dodge: wrap('dodge', N), ward: wrap('ward', N, N), potion: wrap('potion', N), chocolate: wrap('chocolate', N), olympiad: json(wrap('olympiad', S, S)), contest: json(wrap('contest', S, N, S)), contestMark: wrap('contest_mark', N, N, N), contestEnd: json(wrap('contest_end', S)), sat: wrap('sat', N), findPotion: wrap('find_potion', N), gift: wrap('gift', N, N), bag: json(wrap('bag', S)), consume: wrap('consume', N, N), discard: wrap('discard', N, N), spoils: json(wrap('spoils', S, S, N)), rest: wrap('rest', null, N, S), hide: wrap('hide', N), unveil: wrap('unveil', null), power: wrap('power', N), powerEnd: wrap('power_end', null), clones: wrap('clones', N), cloneCast: json(wrap('clone_cast', S, N)), tossFoe: wrap('toss_foe', N, N, N), tossFriend: wrap('toss_friend', N, N), heal: wrap('heal', N), cast: json(wrap('cast', S, N)), roaming: json(wrap('roaming', S, S)),
+    notify: wrap('notify', null, S, S), riddle: wrap('riddle', N, S), chessWon: wrap('chess_won', N), chapter: wrap('chapter', S, S), deal: json(wrap('deal', S, N, S)), answer: json(wrap('answer', S, N, S, S, S)), asker: json(wrap('asker', S, S)), helpers: json(wrap('helpers', S, S)), help: wrap('help', N, S), slot: wrap('slot', null, N, S), floats: wrap('floats', N), tick: wrap('tick', null, N),
+    dodge: wrap('dodge', N), nap: wrap('nap', null), ward: wrap('ward', N, N), potion: wrap('potion', N), chocolate: wrap('chocolate', N), olympiad: json(wrap('olympiad', S, S)), contest: json(wrap('contest', S, N, S)), contestMark: wrap('contest_mark', N, N, N), contestEnd: json(wrap('contest_end', S)), sat: wrap('sat', N), findPotion: wrap('find_potion', N), gift: wrap('gift', N, N), bag: json(wrap('bag', S)), consume: wrap('consume', N, N), discard: wrap('discard', N, N), spoils: json(wrap('spoils', S, S, N)), rest: wrap('rest', null, N, S), hide: wrap('hide', N), unveil: wrap('unveil', null), power: wrap('power', N), powerEnd: wrap('power_end', null), clones: wrap('clones', N), cloneCast: json(wrap('clone_cast', S, N)), tossFoe: wrap('toss_foe', N, N, N), tossFriend: wrap('toss_friend', N, N), heal: wrap('heal', N), cast: json(wrap('cast', S, N)), roaming: json(wrap('roaming', S, S)),
     spawn: wrap('spawn', N, S, N), remove: wrap('remove', null, N), foe: json(wrap('foe', S, N)), foeTick: wrap('foe_tick', null, N, N), goesWide: wrap('goes_wide', N, N), foeStagger: wrap('foe_stagger', null, N, N), foeDamage: wrap('foe_damage', N, N), blow: wrap('blow', N, N, N),
     hit: json(wrap('hit', S, N, N, N)), open: wrap('open', N, S), boss: wrap('boss', S, S), intro: json(wrap('intro', S, S)), flag: wrap('flag', N, S), people: json(wrap('people', S, S)), bless: json(wrap('bless', S, S)), knows: wrap('knows', N, S), lesson: json(wrap('class', S, S, N)), lessonSize: wrap('class_size', N, S), party: json(wrap('party', S)), allyCast: json(wrap('ally_cast', S, S, N, N)), facing: wrap('facing', null, S, N), calm: wrap('leave', null), defeat: wrap('defeat', null, N), past: wrap('past', N, N), rewind: wrap('rewind', N),
     items: json(wrap('items', S)), enchant: wrap('enchant', N, N), mounts: json(wrap('mounts', S)), bind: wrap('bind', N, S), mount: wrap('mount', N, S), ride: wrap('ride', N, N), draw: json(wrap('draw', S, N, N, N)), creatureHit: wrap('creature_hit', N, N, N, N)};
@@ -127,7 +127,7 @@
     mesopotamia: {contest: [1, 5.2, -PI / 2], where: 'in the middle of the town', gate: [-10.4, 32.4, PI], guide: [-7.7, 30.6, -11.4, 23.4], tone: ['#c98a5a', '#24509a', '#ffe08a']},
     england: {contest: [-1.8, -3.3, 0], where: 'right here on the beach'}};
   function dress(id, l) {
-    const s = SITES[id], o = R.olympiad(id), way = Realms.IDS.find(r => Realms.TALES[r].hub === id); if (Spirits.TALES[id]) { l.haunt = Spirits.haunt(id, l.ground); l.group.add(l.haunt.group); l.acts ||= []; for (const o of l.haunt.list) { const [x, z] = o.stand || o.at; l.acts.push({x, z, r: o.stand ? 3.2 : o.r || 3, run: 'haunt', i: o.i, say: `Face ${o.n.replace(/^(The|An|A) /, w => w.toLowerCase())}`}); } } if (!s) return l; l.doors ||= [];
+    const s = SITES[id], o = R.olympiad(id), way = Realms.IDS.find(r => Realms.TALES[r].hub === id); if (Spirits.TALES[id]) { l.haunt = Spirits.haunt(id, l.ground); l.group.add(l.haunt.group); l.acts ||= []; for (const o of l.haunt.list) { const [x, z] = o.stand || o.at; l.acts.push({x, z, r: o.stand ? 3.2 : o.r || 3, run: 'haunt', i: o.i, say: `Face ${o.n.replace(/^(The|An|A) /, w => w.toLowerCase())}`}); } } for (const c of Chess.PLAYERS[id] || []) { School.LOOKS[c.id] = c.look; c.seat = Chess.table(l, c.at); } if (!s) return l; l.doors ||= [];
     if (s.contest && Contest.PLACES.includes(id)) { const [x, z, turn] = s.contest, c = Contest.build(id, [x, z], turn, l.ground(x, z), o.name); l.group.add(c.group); l.solids.push(...c.solids); l.seat = c.seat; l.acts.push({x, z, r: 2, run: 'contest', say: `Sit ${o.name.replace(/^The/, 'the')}`}); }
     if (s.gate && way) { const [x, z, turn] = s.gate, A = Realms.TALES[way], c = Contest.gate([x, z], turn, l.ground(x, z), Realms.NAMES[way], s.tone || ['#8a5a33', '#1f41b4', '#fff6dc']); l.group.add(c.group); l.solids.push(...c.solids); l.doors.push({to: way, x: x - sin(turn) * .6, z: z - cos(turn) * .6, r: 2, say: A.door, shut: ''}); l.entry[way] = [x + sin(turn) * 3.4, z + cos(turn) * 3.4, turn + PI]; l.guide = [A.guide[0], s.guide]; }
     return l;
@@ -233,9 +233,15 @@
   const show = (id, on) => { if ($(id).hidden === on) $(id).hidden = !on; };
   const words = (e, s) => { if (e.textContent !== s) e.textContent = s; };
   let foeShown = '', reeling = false, warded = false, hidden = false;
+  /** Whoever does not sleep has less mana: a half of it on the second day, a third on the third. */
+  const DAY = 1200, PART = ['', 'all', 'half', 'a third', 'a quarter', 'a fifth'], left_ = d => PART[d] || `one ${d}th`; let waking = 0;
+  function sleepy() {
+    const d = F(23), yawn = d > 1 || F(24) > DAY * .8; show('tired', yawn); if (yawn) words($('tired'), d > 1 ? `Day ${d} without sleep` : 'Tired: find a bed'); const gone = `${(100 - 100 / d).toFixed(1)}%`; if ($('mp').style.getPropertyValue('--gone') !== gone) $('mp').style.setProperty('--gone', gone);
+    const now = d + (yawn ? .5 : 0); if (now > waking && waking && state === 'play' && !me.down) note(d > 1 ? `You have not slept for ${d > 2 ? 'days' : 'a whole day'}. Until you do, there is only ${left_(d)} of your mana.` : 'You are getting tired. Whoever does not sleep before the day is over has only half of their mana tomorrow.', 6); waking = now;
+  }
   function hud() {
     mana = F(13); bar('hp', F(0) / F(1)); bar('mp', mana / F(14)); bar('qe', F(2) / 100); show('qed', F(2) >= 100);
-    words($('pot'), 'Potion ' + F(3)); words($('bagb'), `Bag ${F(20)}/20`); $('bagb').classList.toggle('full', F(20) >= 20); show('choc', F(17) > 0); if (F(17) > 0) words($('choc'), 'Chocolate ' + F(17)); show('cheer', F(18) > 0); if (F(18) > 0) words($('cheer'), `Encouraged: ${Math.ceil(F(18))}`); reeling = F(4) > 0; show('reel', reeling); if (reeling) { bar('reel', F(5)); words($('reel').firstElementChild, foes.some(f => f.hunt && !f.dead) ? 'Backfired! Roll clear' : 'Backfired! Catch your breath'); }
+    words($('pot'), 'Potion ' + F(3)); words($('bagb'), `Bag ${F(20)}/20`); $('bagb').classList.toggle('full', F(20) >= 20); show('choc', F(17) > 0); if (F(17) > 0) words($('choc'), 'Chocolate ' + F(17)); sleepy(); show('cheer', F(18) > 0); if (F(18) > 0) words($('cheer'), `Encouraged: ${Math.ceil(F(18))}`); reeling = F(4) > 0; show('reel', reeling); if (reeling) { bar('reel', F(5)); words($('reel').firstElementChild, foes.some(f => f.hunt && !f.dead) ? 'Backfired! Roll clear' : 'Backfired! Catch your breath'); }
     $('slots').classList.toggle('off', reeling); for (const b of ['atk', 'ward', 'lock']) $(b).classList.toggle('off', reeling && b !== 'lock');
     warded = F(7) > 0; const was = hidden; hidden = F(15) > 0; if (was !== hidden) glass(was);
     [...$('slots').children].forEach((b, i) => {
@@ -1282,7 +1288,7 @@
     if (state === 'menu' && e.code === 'Escape') return closeMenu();
     if (state === 'draw') return e.code === 'Escape' ? closeSheet() : /^(Digit|Numpad)[1-9]$/.test(e.code) ? joinDot(+e.code.slice(-1) - 1) : undefined;
     if (state === 'bag') return ['Escape', 'KeyB'].includes(e.code) ? closeBag() : undefined;
-    if (state === 'chart' && e.code === 'Escape') return closeChart();
+    if (state === 'chess') return e.code === 'Escape' ? leaveBoard() : undefined; if (state === 'chart' && e.code === 'Escape') return closeChart();
     if (state === 'lock' && e.code === 'Escape') return closeLock(); if (state === 'end' && e.code === 'Escape') return $('endgo').onclick();
     if (state === 'ride' && ['Space', 'Enter', 'KeyE'].includes(e.code)) { e.preventDefault(); return use(); }
     if (state !== 'play' || e.ctrlKey || e.metaKey) return;
@@ -1326,6 +1332,8 @@
       body.root.position.set(s[0], ground(s[0], s[1]), s[1]); body.root.rotation.y = yaw; scene.add(body.root);
       folk.push({...p, ask, short: name, x: s[0], z: s[1], body, mark: nameTag(name, ask.respect ? (more ? more + ' ' : '') + hearts(ask.rank) : more)});
     }
+    // whoever plays chess stays at the table, except when the village burns, when there is a trial, or under the ground
+    if (!below() && !trying() && !(land.fires && ['road', 'house', 'field'].includes(blazeStep()))) for (const c of Chess.PLAYERS[here] || []) { const body = School.person(c.id), [name, more] = c.name.split(', '), {x, z, to} = c.seat; body.root.position.set(x, ground(x, z) - .4, z); body.root.rotation.y = School.look(x, z, ...to); scene.add(body.root); folk.push({id: c.id, chess: c, short: name, greeting: '', bless: -1, ask: {}, x, z, body, mark: nameTag(name, more)}); }
     findDens(); const guided = here === 'town' && party.some(p => p.guide); if (!land.wild && !trying() && !guided) return;
     party.filter(p => (!guided || p.guide) && !folk.some(f => f.id === p.id)).forEach((p, i) => { const body = School.person(p.id, p.student), x = me.x - (i === 2 ? 2.6 : 1.5), z = me.z + [-1.6, 1.6, 0][i]; const o = {x, z}; keepIn(o, .3); scene.add(body.root); mates.push({...p, i, x: o.x, z: o.z, yaw: me.yaw, speed: 0, wait: 2, body, mark: nameTag(['wen', 'kiku'].includes(p.id) ? p.name : p.name.split(/[ ,]/)[0])}); });
   }
@@ -1821,7 +1829,7 @@ const ahead = JOURNEYS.find(a => !R.flag(a.free)), port = ahead?.name.replace('T
     trip.t += dt; const k = min(1, trip.t / trip.all); chart.sail(max(.004, k * k * (3 - 2 * k))); while (trip.say.length && trip.say[0][0] <= trip.t) $('chartsay').textContent = trip.say.shift()[1]; if (k >= 1) land_();
   }
   /** The anchor falls. */
-  function land_() { if (!trip) return; const {to} = trip; trip = null; fade(() => { $('chart').hidden = true; arrive(to, false, to === 'river' ? 'ship' : ''); }, 600); }
+  function land_() { if (!trip) return; const {to} = trip; trip = null; fade(() => { $('chart').hidden = true; R.nap(); arrive(to, false, to === 'river' ? 'ship' : ''); }, 600); }
 
   // ---------------------------------------------------------------- the professors abroad, and what is under their schools
   let bout = null; // the ring, while a duel lasts
@@ -2070,6 +2078,7 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
     else if (!hunted) {
       const far = o => hypot(o.x - me.x, o.z - me.z), act = land.acts?.filter(a => near(a.x, a.z, a.r) && ACT[a.run](a)).sort((a, b) => far(a) - far(b))[0]; let f = folk.filter(f => near(f.x, f.z, 2.9)).sort((a, b) => far(a) - far(b))[0]; if (f && act && (!f.wanted || act.run === 'haunt') && !f.duel && far(act) < far(f)) f = null; // somebody who stands beside a thing does not hide it
       if (f && f.id === 'lucas' && asked && trial()) p = {appear: true, say: 'Appear before the tribunal'};
+      else if (f?.chess) p = {chess: f, say: games(f.id).now ? `Go on with your game against ${f.short}` : `Play chess with ${f.short}`};
       else if (f?.duel) p = {duel: true, say: `Challenge ${abroad().title}`};
       else if (f) p = {who: f, say: !f.wanted && f.bless >= 0 ? (f.bless ? `${f.short}: give ${f.bless} g of dust for a blessing` : `${f.short}: receive a blessing`) : `Talk to ${f.short}`};
       else if ((here !== 'cavern' || deepStep() === 5) && (!land.realm || stage() === 4) && land.cages?.some(c => c.held && near(c.x, c.z + 1, 2.8))) p = {cage: land.cages.find(c => c.held && near(c.x, c.z + 1, 2.8)), say: 'Break the lock'};
@@ -2081,9 +2090,9 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
   }
   function use() {
     if (state === 'ride') { ride.t = ride.all; ride.say = []; return stepRide(0); }
-    if (!canAct()) return; nearby(); const p = place; if (!p) return; if (p.bind) return approach(p.bind); if (steed && !p.who && !p.to && !p.look) climbDown(true);
+    if (!canAct()) return; nearby(); const p = place; if (!p) return; if (p.bind) return approach(p.bind); if (steed && !p.who && !p.to && !p.look && !p.chess) climbDown(true);
     if (p.solve) return openBook(); if (p.appear) return sitDown(); if (p.act) return {haunt: () => askSpirit(p.a.i), mask: land.realm ? askGate : askFace, contest: contestDesk, ring, sail, row, chart: openChart, down: abroad() ? down : descend, up, face, wake: wakeDragon, douse: () => faceFire(p.a)}[p.act](); if (p.duel) return challenge();
-    if (p.ready) return startFight();
+    if (p.ready) return startFight(); if (p.chess) return sitAtBoard(p.chess);
     if (p.who) return meet(p.who);
     if (p.look) { play('page', .3); lines.push(...(p.look.now?.(R.flag) || p.look.text).map(text => ({who: p.look.who, text}))); return talk(); }
     if (p.to && trying()) return note('Damião has locked the gate and looks at his boots. Not before the board has decided.', 4);
@@ -2315,8 +2324,30 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
     });
     if (hero.later.length) rows.push(el('div', {className: 'quest'}, el('b', {textContent: 'Further away'}), el('p', {textContent: 'These side journeys are waiting for you. They are not built yet.'}), el('ul', {}, ...hero.later.map(q => el('li', {textContent: q.title})))));
     if (hero.friends.length) rows.push(el('div', {className: 'quest'}, el('b', {textContent: 'Friends'}), el('p', {textContent: 'Nobody walks with you before they respect you. Answer their questions to earn it. Whoever has one heart helps you on the way.'}), ...hero.friends.map(f => el('p', {textContent: `${hearts(f.rank)} ${f.name.split(',')[0]}, ${f.field}${f.next ? `: ${f.next - f.respect} more for the next heart` : ''}`}))));
-    $('quests').replaceChildren(...(rows.length ? rows : [el('p', {textContent: 'No open quests. New ones come with higher levels.'})]), el('div', {className: 'quest'}, el('b', {textContent: 'The olympiad of the day'}), el('p', {textContent: (R.sat() ? 'You have taken part today. After a night’s sleep there is another one.' : 'It is waiting for you in the courtyard of the school: ten problems, and medals made of chocolate.') + (hero.medals.some(n => n) ? ` So far: ${hero.medals.map((n, i) => n ? `${n} ${MEDALS[i + 1].toLowerCase()}` : '').filter(Boolean).reverse().join(', ')}.` : '')})));
+    $('quests').replaceChildren(...(rows.length ? rows : [el('p', {textContent: 'No open quests. New ones come with higher levels.'})]), el('div', {className: 'quest'}, el('b', {textContent: 'Sleep'}), el('p', {textContent: F(23) > 1 ? `This is day ${F(23)} without sleep, and only ${left_(F(23))} of your mana is there. One night in a bed brings all of it back.` : 'After a day without sleep only half of your mana is left, after two days a third, and so on. One night in a bed brings all of it back. The hours over a book hardly count.'})), el('div', {className: 'quest'}, el('b', {textContent: 'The olympiad of the day'}), el('p', {textContent: (R.sat() ? 'You have taken part today. After a night’s sleep there is another one.' : 'It is waiting for you in the courtyard of the school: ten problems, and medals made of chocolate.') + (hero.medals.some(n => n) ? ` So far: ${hero.medals.map((n, i) => n ? `${n} ${MEDALS[i + 1].toLowerCase()}` : '').filter(Boolean).reverse().join(', ')}.` : '')})));
   }
+
+  // ================================================================ chess: nobody chooses how strong the other side is, and nobody is told before the end
+  let rival = null;
+  const games = id => deeds['chess.' + id] || {won: 0, drawn: 0, lost: 0};
+  const chess = Chess.page($('chess'), {sound: n => play(n, .4), keep: moves => { const g = games(rival.id); deed('chess.' + rival.id, {...g, now: {...g.now, moves}}); }, done: gameOver});
+  function sitAtBoard(f) {
+    release(); const g = games(f.id), known = g.now || g.won + g.drawn + g.lost; play('page', .4); lines.push({who: f.short, text: g.now ? pick(Chess.WAITING) : known ? pick(Chess.AGAIN) : f.chess.hello}); then = () => openBoard(f); talk();
+  }
+  function openBoard(f) {
+    let g = games(f.id); if (!g.now) { g = {...g, now: {level: 1 + Math.floor(Math.random() * Chess.STRENGTH.length), side: Math.random() < .5 ? 1 : -1, moves: []}}; deed('chess.' + f.id, g); }
+    rival = f; state = 'chess'; noteLeft = 0; $('note').style.opacity = 0; $('prompt').hidden = true; $('chess').hidden = false; $('chesswho').textContent = `Chess with ${f.short}`; $('chessend').hidden = $('chessagain').hidden = true; $('chessgive').hidden = false; chess.open({...g.now, name: f.short});
+  }
+  function gameOver(result, how) {
+    const f = rival, g = games(f.id), level = g.now?.level || 1, key = 'day.' + f.id, prize = result > 0 && !deeds[key], got = {won: g.won + (result > 0), drawn: g.drawn + !result, lost: g.lost + (result < 0)}; deed('chess.' + f.id, got); let more = '', gain = result > 0 && hero.level < 10 ? '+1 experience.' : '';
+    if (result > 0 && R.chessWon()) { refresh(); gain += ` You reach level ${hero.level}!`; chapter().catch(() => {}); }
+    if (prize) { deed(key, true); const sweet = level > 2, n = R.gift(sweet ? 1 : 2) + (level > 4 ? R.gift(1) : 0); more = !n ? `${f.short} wanted to give you something, but your bag is full.` : n > 1 ? `${f.short} gives you two bars of chocolate.` : sweet ? `${f.short} gives you a bar of chocolate.` : `${f.short} gives you a loaf of bread.`; R.tick(0); save(); } else if (result > 0) more = 'There is one prize a day. The next one comes after a night in a bed.';
+    refresh(); save(); play(result > 0 ? 'levelup' : result ? 'fizzle' : 'solved', .4); $('chessend').hidden = $('chessagain').hidden = false; $('chessgive').hidden = true; delete $('chessgive').dataset.sure; $('chessgive').textContent = 'Give up';
+    $('chessend').replaceChildren(el('b', {textContent: result > 0 ? 'Checkmate. You win!' : result ? how ? 'You have given up.' : 'Checkmate. You have lost.' : how}), el('p', {textContent: `${f.short}: “${result > 0 ? f.chess.loses : result ? how ? Chess.GIVEN : f.chess.wins : Chess.DRAWN}”`}), ...[gain, more].filter(Boolean).map(t => el('p', {textContent: t})), el('p', {textContent: `That was strength ${level} of ${Chess.STRENGTH.length}: ${Chess.GRADES[level]}. Next time it will be drawn again.`}), el('p', {textContent: `Your games here: ${got.won} won, ${got.drawn} drawn, ${got.lost} lost.`})); $('chessagain').scrollIntoView?.({block: 'nearest'});
+  }
+  function leaveBoard() { chess.close(); $('chess').hidden = true; if (state === 'chess') state = 'play'; rival = null; delete $('chessgive').dataset.sure; $('chessgive').textContent = 'Give up'; play('page', .3); save(); refresh(); nearby(); }
+  $('chessshut').onclick = leaveBoard; $('chessagain').onclick = () => { play('page', .4); openBoard(rival); };
+  $('chessgive').onclick = () => { const b = $('chessgive'); if (b.dataset.sure) return chess.giveUp(); b.dataset.sure = 1; b.textContent = 'Really? Tap again'; setTimeout(() => { if (b.dataset.sure) { delete b.dataset.sure; b.textContent = 'Give up'; } }, 3000); };
 
   // ================================================================ menu and title
   // ---------------------------------------------------------------- the bag: twenty places, and every single thing takes one
@@ -2451,13 +2482,14 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
   }
 
   // ================================================================ every frame
-  let last = performance.now(), slow = 0, frames = 0, spent = 0;
+  let last = performance.now(), slow = 0, frames = 0, spent = 0, still_ = 0;
   function frame(now) {
     requestAnimationFrame(frame);
     const real = min(.05, (now - last) / 1000); spent += now - last; last = now;
     // keep it smooth: fewer pixels when frames take too long
+    if (state === 'chess') frames = spent = 0;
     if (++frames === 40) { const ms = spent / frames; frames = spent = 0; if (!document.hidden) { if (ms > 27 && sharp > .75) { sharp = max(.75, sharp * .85); fit(); } else if (ms > 27 && !thinned) { thinned = land.thinned = true; land.thin(); } else if (ms < 17.2 && sharp < min(devicePixelRatio || 1, 2) && ++slow > 12) { slow = 0; sharp = min(min(devicePixelRatio || 1, 2), sharp * 1.08); fit(); } } }
-    if (!window.mathmagicDebug?.freeze) advance(real, now); gl.render(scene, camera);
+    if (!window.mathmagicDebug?.freeze) advance(real, now); if (state !== 'chess' || !(still_++ % 30)) gl.render(scene, camera); // under the chessboard nothing moves, and the opponent needs the time to think
   }
   /** One step of everything but the drawing. */
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2507,5 +2539,5 @@ if (!warned[a.engine + 'below']) { warned[a.engine + 'below'] = 1; lines.push(..
   title(); titleUp(); requestAnimationFrame(frame); unload().finally(() => { $('wait').hidden = true; });
   const hot = window.claude?.hot; hot?.ready?.(d => { const h = record(d?.saved, String(d?.saved?.id || 'save')); if (h && h.at >= (heroes[h.id]?.at || 0)) { put(h); showHeroes(); } });
 
-  window.mathmagicDebug = {usePower, wings: () => wings, doubles: () => doubles, coins: () => coins, endPowers, openSheet, joinDot, sheet: () => sheet, askSpirit, haunts, openBag, faceFire, embers, burning: () => blazeStep(), deeds: () => deeds, stage: () => stage(), askGate, realmQuest, lungs: v => (v === undefined ? lungs : lungs = v), clockLeft: v => (v === undefined ? clockLeft : clockLeft = v), contestDesk, flock: () => flock, deepStep, faces: () => faces, askFace, question, asking: () => asking, aide: () => aide, steed: () => steed, pets: () => pets, drawn: () => drawn, dens: () => dens, stable: () => stable, rideOut, climbDown, keepIn, ground, scene, skies, sight, lookTo, quiz: () => quiz, beads: () => beads, beams: () => beams, lamp: () => lamp_, organ: () => organ_, census: () => census_, reckon: () => reckon_, wander: () => wander_, grind: () => grind_, struck, unmask, settle, due, rings: () => rings_, blasts: () => blasts, trip: () => trip, bout: () => bout, trying, sail, ride: () => ride, nightNow, aboard, gl, use, folk: () => folk, mates: () => mates, lesson: () => lesson, here: () => here, arrive, goal: () => goal, startFight, land: () => land,  cast, roll, jump, turnBack, input, shots: () => shots, run: s => { for (let i = 0; i < s * 60; i++) advance(1 / 60, performance.now()); },  save, chapter, refresh, exercise: () => exercise, me, cam, foes: () => foes, R, hero: () => hero, state: () => state, summon, F};
+  window.mathmagicDebug = {chess, games, openBoard, rival: () => rival, usePower, wings: () => wings, doubles: () => doubles, coins: () => coins, endPowers, openSheet, joinDot, sheet: () => sheet, askSpirit, haunts, openBag, faceFire, embers, burning: () => blazeStep(), deeds: () => deeds, stage: () => stage(), askGate, realmQuest, lungs: v => (v === undefined ? lungs : lungs = v), clockLeft: v => (v === undefined ? clockLeft : clockLeft = v), contestDesk, flock: () => flock, deepStep, faces: () => faces, askFace, question, asking: () => asking, aide: () => aide, steed: () => steed, pets: () => pets, drawn: () => drawn, dens: () => dens, stable: () => stable, rideOut, climbDown, keepIn, ground, scene, skies, sight, lookTo, quiz: () => quiz, beads: () => beads, beams: () => beams, lamp: () => lamp_, organ: () => organ_, census: () => census_, reckon: () => reckon_, wander: () => wander_, grind: () => grind_, struck, unmask, settle, due, rings: () => rings_, blasts: () => blasts, trip: () => trip, bout: () => bout, trying, sail, ride: () => ride, nightNow, aboard, gl, use, folk: () => folk, mates: () => mates, lesson: () => lesson, here: () => here, arrive, goal: () => goal, startFight, land: () => land,  cast, roll, jump, turnBack, input, shots: () => shots, run: s => { for (let i = 0; i < s * 60; i++) advance(1 / 60, performance.now()); },  save, chapter, refresh, exercise: () => exercise, me, cam, foes: () => foes, R, hero: () => hero, state: () => state, summon, F};
 })();

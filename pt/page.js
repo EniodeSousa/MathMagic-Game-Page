@@ -87,5 +87,9 @@
  "Your own answer": "Sua própria resposta",
  "Or write it: three halves, 2 sqrt 5": "Ou escreva: três meios, 2 raiz de 5",
  "Points on a circle. Join them with your finger, or press their numbers.": "Pontos num círculo. Ligue-os com o dedo, ou aperte os números deles.",
- "Write a name": "Escreva um nome"
+ "Write a name": "Escreva um nome",
+ "Play again": "Jogar de novo",
+ "Give up": "Desistir",
+ "Leave": "Sair",
+ "Tired": "Com sono"
 });
